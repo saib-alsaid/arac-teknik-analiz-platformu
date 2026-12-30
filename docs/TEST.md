@@ -26,11 +26,15 @@ Senaryolar aşağıdaki otomatik testlerin ve tarayıcı kontrollerinin gerçek 
 | T14 | İş kuralları — canlı denemeler | 13 kuralın tamamı "Canlı Dene" ile denenir | 12 kural SQL hatasıyla engellenir, 1 DEFAULT kanıtı `Analiz_Verisi` olur; hiçbir veri değişmez | 12/12 engellendi (örn. SQL 547), DEFAULT kanıtı doğru; test sonunda tüm satır sayıları başlangıçla aynı | Başarılı |
 | T15 | Drift — view/indeks tanımları | `TestIndexView.py` koşulur | 6/6 PASS | Dosyalar arası ve DB ile indeks/view tanımları birebir (6/6) | Başarılı |
 | T16 | Temiz kurulum | Proje yeni klasöre kopyalanır; boş veritabanı `TumKodlar.sql` + `Data/` CSV'leriyle kurulur; uygulama README adımlarıyla ayağa kaldırılır | Tüm tablolar gerçek sayılarla dolur; uygulama ve API testleri geçer | Boş koşu hatasız, CSV yükleme 311.442+411, ikinci koşu sonrası tüm sayılar birebir (311.437 araç vb.), temiz backend'e karşı ApiTest 48/48, frontend `npm install` + build başarılı | Başarılı |
+| T17 | Sentetik uyarı tek bant | Ana Panel, Fiyat Analizi, SQL sayfaları ve araç detay penceresi açılır | Her görünümde tek satırlık "Sentetik demo verisi..." bandı; Detay ile tam metin açılır; kart başına tekrar yok | Panel/Fiyat/SQL'de bant sayısı 1, eski kart uyarıları 0; Detay tam metni gösterdi; katalog detayında bant 1 | Başarılı |
+| T18 | 404 ve bağlantı hatası ayrımı | Olmayan araç kimliğiyle detay/fiyat getirilir; backend durdurulup sayfa yenilenir | 404'te yalnızca "Araç bulunamadı."; bağlantı hatasında backend ipucu | 404 kutusu yalnızca mesajı gösterdi (ipucu yok); backend kapalıyken proxy 502'si bağlantı hatası sayıldı ve ipucu çıktı | Başarılı |
+| T19 | Boş/geçersiz kimlik koruması | Fiyat sekmesinde boş ve `-5` kimlik ile Getir denenir | Düğme devre dışı; API çağrısı yapılmadan "geçerli bir araç kimliği girin" | Boşken düğme disabled; geçersiz girişte API çağrılmadan yerel doğrulama mesajı; geçerli örnek kimlik (73920154, Porsche 911) 4 fiyat kaydı getirdi | Başarılı |
 
 ## Özet
 
 - Otomatik kontroller: ApiTest 48, TestYazma 55, TestIndexView 6 → **109/109 PASS** (son koşular).
 - Kapsam: CRUD (T01-T05), filtreleme (T06-T09), sorgulama (T10-T11), raporlama (T12-T13),
-  hatalı giriş (T04-T05, T11), boş sonuç (T09), iş kuralları (T14), drift (T15), temiz kurulum (T16).
+  hatalı giriş (T04-T05, T11, T19), boş sonuç (T09), iş kuralları (T14), drift (T15), temiz kurulum (T16),
+  arayüz düzeltmeleri (T17-T19).
 - Yazma testleri yalnızca `AracAnalizDB_Test` üzerinde koşuldu; her test sonunda gerçek ve test
   veritabanlarındaki satır sayıları başlangıç değerleriyle aynı olduğu doğrulandı.

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { api } from '../api'
 import { para, sayi, tarih } from '../format'
-import { BosDurum, HataKutusu, UyariKutusu, Yukleniyor } from '../components/Durum'
+import { BosDurum, HataKutusu, SentetikBanner, Yukleniyor } from '../components/Durum'
 
 // Veri Yönetimi: Markalar, Bölgeler, Araçlar ve Fiyat kayıtları için
 // ekle/güncelle/sil ekranları. Tüm yazmalar backend üzerinden parametreli
@@ -85,7 +85,7 @@ function MarkaBolgeKisim({ tur, bildir }) {
       }
       setHata(null)
     } catch (e) {
-      setHata(e.message)
+      setHata(e)
     }
   }
 
@@ -235,7 +235,7 @@ function AracKisim({ bildir }) {
       setListe(d)
       setHata(null)
     } catch (e) {
-      setHata(e.message)
+      setHata(e)
     }
   }
 
@@ -244,7 +244,7 @@ function AracKisim({ bildir }) {
     api
       .metaFiltreler()
       .then((d) => !iptal && setFiltreler(d))
-      .catch((e) => !iptal && setHata(e.message))
+      .catch((e) => !iptal && setHata(e))
     yukle('')
     return () => {
       iptal = true
@@ -495,7 +495,18 @@ function FiyatKisim({ meta, bildir }) {
   const [silOnayId, setSilOnayId] = useState(null)
   const [islemSuruyor, setIslemSuruyor] = useState(false)
 
+  // Geçerli kimlik: boş olmayan, tam sayı ve pozitif. Değilse API çağrısı YAPILMAZ.
+  const ymmSayi = Number(ymmInput)
+  const gecerliYmm = ymmInput.trim() !== '' && Number.isInteger(ymmSayi) && ymmSayi > 0
+
   async function getir(ymmID) {
+    if (!Number.isInteger(ymmID) || ymmID <= 0) {
+      const hata = new Error('Lütfen geçerli bir araç kimliği girin.')
+      hata.status = 400
+      setSecili(null)
+      setHata(hata)
+      return null
+    }
     try {
       const d = await api.aracDetay(ymmID)
       setSecili(d)
@@ -503,7 +514,7 @@ function FiyatKisim({ meta, bildir }) {
       return d
     } catch (e) {
       setSecili(null)
-      setHata(e.message)
+      setHata(e)
       return null
     }
   }
@@ -559,10 +570,10 @@ function FiyatKisim({ meta, bildir }) {
       >
         <label className="filtre-alan">
           Araç kimliği (YmmID)
-          <input type="number" value={ymmInput} onChange={(e) => setYmmInput(e.target.value)} placeholder="ör. 73920154" />
+          <input type="number" value={ymmInput} onChange={(e) => setYmmInput(e.target.value)} placeholder="ör. 73920154 (Porsche 911)" />
         </label>
         <div className="filtre-dugmeler">
-          <button type="submit" className="dugme dugme-vurgu">Araç Bilgilerini Getir</button>
+          <button type="submit" className="dugme dugme-vurgu" disabled={!gecerliYmm}>Araç Bilgilerini Getir</button>
         </div>
       </form>
 
@@ -575,7 +586,7 @@ function FiyatKisim({ meta, bildir }) {
           <div style={{ fontSize: 14, marginBottom: 4 }}>
             <b>{secili.arac.gosterimAdi}</b> <span style={{ color: '#9aa0bd' }}>({secili.arac.markaAdi} • {secili.arac.yil})</span>
           </div>
-          <UyariKutusu meta={meta} />
+          <SentetikBanner meta={meta} />
 
           <form className="form-izgara" onSubmit={ekle} style={{ margin: '14px 0 16px' }}>
             <label className="filtre-alan">

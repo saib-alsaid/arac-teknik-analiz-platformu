@@ -15,7 +15,7 @@ export default function IsKurallari() {
     api
       .isKurallari()
       .then((d) => setKurallar(d.kurallar))
-      .catch((e) => setHata(e.message))
+      .catch((e) => setHata(e))
   }, [])
 
   async function dene(id) {

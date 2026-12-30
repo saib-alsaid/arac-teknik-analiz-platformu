@@ -1,12 +1,12 @@
 import { useEffect, useState } from 'react'
 import { api } from '../api'
 import { sayi } from '../format'
-import { BosDurum, HataKutusu, Yukleniyor } from '../components/Durum'
+import { BosDurum, HataKutusu, SentetikBanner, Yukleniyor } from '../components/Durum'
 
 // SQL Sorguları: Sorgu metinleri backend tarafından TumKodlar.sql Bölüm 7'den
 // okunur (tek kaynak). Burada serbest SQL yazılamaz; yalnızca listedeki
 // sorgular, ID ile ve parametreleriyle çalıştırılır.
-export default function SqlSorgulari() {
+export default function SqlSorgulari({ meta }) {
   const [liste, setListe] = useState(null)
   const [seciliId, setSeciliId] = useState(null)
   const [degerler, setDegerler] = useState({})
@@ -21,7 +21,7 @@ export default function SqlSorgulari() {
         setListe(d.sorgular)
         if (d.sorgular.length) sec(0, d.sorgular)
       })
-      .catch((e) => setHata(e.message))
+      .catch((e) => setHata(e))
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
@@ -50,7 +50,7 @@ export default function SqlSorgulari() {
       const d = await api.sqlCalistir(secili.id, degerler)
       setSonuc(d)
     } catch (e) {
-      setHata(e.message)
+      setHata(e)
     } finally {
       setCalisiyor(false)
     }
@@ -62,6 +62,7 @@ export default function SqlSorgulari() {
 
   return (
     <div className="sayfa-giris">
+      <SentetikBanner meta={meta} />
       <div className="kart-aciklama" style={{ marginBottom: 12, fontSize: 13.5 }}>
         Sorgu kodları <b>TumKodlar.sql Bölüm 7</b>'den okunur (tek kaynak). Buradan serbest SQL çalıştırılamaz;
         yalnızca listeden sorgu seçilir ve parametreleri doldurulur.

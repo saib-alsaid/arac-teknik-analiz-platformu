@@ -256,6 +256,31 @@ body::before {
 .uyari-kutusu b { color: #ffe9c4; }
 .uyari-isareti { color: var(--amber); flex: none; margin-top: 1px; }
 
+/* Sentetik uyarı bandı: tek satır, Detay ile açılır */
+.sentetik-banner {
+  display: flex; align-items: center; gap: 9px; flex-wrap: wrap;
+  background: rgba(245, 180, 84, 0.12);
+  border: 1px solid rgba(245, 180, 84, 0.45);
+  color: #ffd9a0;
+  border-radius: 999px;
+  padding: 7px 10px 7px 14px;
+  font-size: 12.5px;
+}
+.sentetik-metin { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sentetik-banner .uyari-isareti { margin-top: 0; }
+.detay-dugme {
+  flex: none;
+  border: 1px solid rgba(245, 180, 84, 0.55);
+  background: rgba(245, 180, 84, 0.14);
+  color: #ffe9c4;
+  border-radius: 999px;
+  padding: 3px 12px;
+  font: inherit; font-size: 12px; font-weight: 700;
+  cursor: pointer;
+}
+.detay-dugme:hover { background: rgba(245, 180, 84, 0.24); }
+.sentetik-detay { flex-basis: 100%; line-height: 1.5; padding: 6px 4px 2px; }
+
 /* Donut sag tarafindaki lejant listesi (video "Devices" kartindaki gibi) */
 .donut-satir-izgara { display: grid; grid-template-columns: 1.25fr 1fr; gap: 10px; align-items: center; }
 .lejant { display: flex; flex-direction: column; gap: 9px; font-size: 12.5px; }

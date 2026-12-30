@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import * as echarts from 'echarts'
 import { api, secimeGoreBaslangic } from '../api'
 import { kisaSayi, para, sayi, tarih, yuzde } from '../format'
-import { BosDurum, HataKutusu, UyariKutusu, Yukleniyor } from '../components/Durum'
+import { BosDurum, HataKutusu, SentetikBanner, Yukleniyor } from '../components/Durum'
 
 // Fiyat Analizi: iki marka karşılaştırması, dönem değişimi (%), histogram ve
 // yakıt/çekiş istatistikleri. Fiyatların tamamı sentetik demo verisidir;
@@ -42,7 +42,7 @@ export default function FiyatAnalizi({ meta, tarihSecimi }) {
         setMarkaAId(bul('Ford') ?? d.markalar[0]?.id ?? null)
         setMarkaBId(bul('Toyota') ?? d.markalar[1]?.id ?? null)
       })
-      .catch((e) => !iptal && setHata(e.message))
+      .catch((e) => !iptal && setHata(e))
     return () => {
       iptal = true
     }
@@ -57,7 +57,7 @@ export default function FiyatAnalizi({ meta, tarihSecimi }) {
         setYakitlar(y.satirlar)
         setCekisler(c.satirlar)
       })
-      .catch((e) => !iptal && setHata(e.message))
+      .catch((e) => !iptal && setHata(e))
     return () => {
       iptal = true
     }
@@ -77,7 +77,7 @@ export default function FiyatAnalizi({ meta, tarihSecimi }) {
     api
       .fiyatKarsilastir(markaAId, markaBId, baslangic, bitis)
       .then((d) => !iptal && setKarsilastirma(d))
-      .catch((e) => !iptal && setHata(e.message))
+      .catch((e) => !iptal && setHata(e))
       .finally(() => !iptal && setYukleniyor(false))
     return () => {
       iptal = true
@@ -90,7 +90,7 @@ export default function FiyatAnalizi({ meta, tarihSecimi }) {
     api
       .fiyatDegisim(baslangic, bitis)
       .then((d) => !iptal && setDegisim(d.satirlar))
-      .catch((e) => !iptal && setHata(e.message))
+      .catch((e) => !iptal && setHata(e))
     return () => {
       iptal = true
     }
@@ -101,7 +101,7 @@ export default function FiyatAnalizi({ meta, tarihSecimi }) {
     api
       .fiyatHistogram(kova, baslangic, bitis)
       .then((d) => !iptal && setHistogram(d.satirlar))
-      .catch((e) => !iptal && setHata(e.message))
+      .catch((e) => !iptal && setHata(e))
     return () => {
       iptal = true
     }
@@ -226,6 +226,7 @@ export default function FiyatAnalizi({ meta, tarihSecimi }) {
 
   return (
     <div className="sayfa-giris">
+      <SentetikBanner meta={meta} />
       {/* Marka karşılaştırma */}
       <section className="kart cam" style={{ marginBottom: 16 }}>
         <div className="kart-ust">
@@ -249,7 +250,7 @@ export default function FiyatAnalizi({ meta, tarihSecimi }) {
           </div>
         </div>
 
-        <UyariKutusu meta={meta} />
+        
         {yerelHata ? (
           <BosDurum mesaj={yerelHata} />
         ) : yukleniyor && !karsilastirma ? (
@@ -273,7 +274,7 @@ export default function FiyatAnalizi({ meta, tarihSecimi }) {
         <section className="kart cam kart-buyuk">
           <h2 className="kart-baslik">Dönemler Arası Fiyat Değişimi</h2>
           <div className="kart-aciklama">Seçili aralığın ilk ve son dönemi arasındaki ortalama fiyat değişimi (%)</div>
-          <UyariKutusu meta={meta} />
+          
           {degisim.length === 0 ? (
             <BosDurum mesaj="Değişim hesaplanabilecek marka bulunamadı (iki dönem de gerekli)." />
           ) : (
@@ -311,7 +312,7 @@ export default function FiyatAnalizi({ meta, tarihSecimi }) {
               </select>
             </label>
           </div>
-          <UyariKutusu meta={meta} />
+          
           {histogram.length === 0 ? (
             <BosDurum mesaj="Histogram verisi bulunamadı." />
           ) : (
@@ -325,7 +326,7 @@ export default function FiyatAnalizi({ meta, tarihSecimi }) {
         <section className="kart cam">
           <h2 className="kart-baslik">Yakıt Tipine Göre Fiyat Özeti</h2>
           <div className="kart-aciklama">Sentetik veriden gelen grup karşılaştırmasıdır; piyasa sonucu değildir.</div>
-          <UyariKutusu meta={meta} />
+          
           {yakitlar.length === 0 ? (
             <BosDurum mesaj="Yakıt istatistiği bulunamadı." />
           ) : (
@@ -359,7 +360,7 @@ export default function FiyatAnalizi({ meta, tarihSecimi }) {
         <section className="kart cam">
           <h2 className="kart-baslik">Çekiş Tipine Göre Fiyat Özeti</h2>
           <div className="kart-aciklama">Sentetik veriden gelen grup karşılaştırmasıdır; piyasa sonucu değildir.</div>
-          <UyariKutusu meta={meta} />
+          
           {cekisler.length === 0 ? (
             <BosDurum mesaj="Çekiş istatistiği bulunamadı." />
           ) : (

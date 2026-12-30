@@ -1,11 +1,14 @@
 import { IkonIndir, IkonTakvim } from './Ikonlar'
 
-// Üst başlık: sayfa adı + açıklama; sağda göreli tarih aralığı seçici ve CSV dışa aktar.
+// Üst başlık: sayfa adı + açıklama.
+// Tarih seçici yalnızca fiyat dönemini etkileyen sayfalarda (Ana Panel, Fiyat Analizi),
+// CSV düğmesi yalnızca Ana Panel'de gösterilir; işe yaramadığı sayfalarda gizlidir.
 export default function Header({
   baslik,
   altBaslik,
   tarihSecimi,
   setTarihSecimi,
+  tarihGoster,
   csvAktif,
   onCsv,
 }) {
@@ -17,6 +20,7 @@ export default function Header({
       </div>
 
       <div className="baslik-sag">
+        {tarihGoster ? (
         <label className="secici" title="Tarih aralığı, verideki en son döneme göre göreldir">
           <IkonTakvim />
           <select
@@ -30,11 +34,14 @@ export default function Header({
             <option value="son">Son Dönem</option>
           </select>
         </label>
+        ) : null}
 
-        <button className="dugme-disari" onClick={onCsv} disabled={!csvAktif} title="Ekrandaki son fiyat kayıtlarını CSV olarak indir">
-          <IkonIndir />
-          CSV Dışa Aktar
-        </button>
+        {csvAktif ? (
+          <button className="dugme-disari" onClick={onCsv} title="Ekrandaki son fiyat kayıtlarını CSV olarak indir">
+            <IkonIndir />
+            CSV Dışa Aktar
+          </button>
+        ) : null}
       </div>
     </div>
   )

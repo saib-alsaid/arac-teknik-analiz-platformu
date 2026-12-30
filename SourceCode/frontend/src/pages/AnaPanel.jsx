@@ -10,7 +10,7 @@ import {
   IkonKod,
   IkonVeritabani,
 } from '../components/Ikonlar'
-import { UyariKutusu } from '../components/Durum'
+import { HataKutusu, SentetikBanner } from '../components/Durum'
 
 // Grafik renkleri (tema ile aynı palet)
 const RENKLER = ['#8b7cf6', '#4fd1e8', '#f062a6', '#34d399', '#f5b454', '#60a5fa', '#a78bfa']
@@ -50,7 +50,7 @@ export default function AnaPanel({ meta, tarihSecimi }) {
         setBolgePayi(b.satirlar)
         setIlk10Model(o.satirlar.slice(0, 10))
       })
-      .catch((e) => !iptal && setHata(e.message))
+      .catch((e) => !iptal && setHata(e))
     return () => {
       iptal = true
     }
@@ -69,7 +69,7 @@ export default function AnaPanel({ meta, tarihSecimi }) {
     api
       .fiyatTrend(baslangic)
       .then((d) => !iptal && setTrend(d.satirlar))
-      .catch((e) => !iptal && setHata(e.message))
+      .catch((e) => !iptal && setHata(e))
     return () => {
       iptal = true
     }
@@ -227,13 +227,7 @@ export default function AnaPanel({ meta, tarihSecimi }) {
   }, [donutVeri, donutToplam, kpi])
 
   if (hata) {
-    return (
-      <div className="hata-kutusu">
-        Veriler yüklenemedi: <b>{hata}</b>
-        <br />
-        Backend'in çalıştığından emin olun (tekrar denemek için sayfayı yenileyin).
-      </div>
-    )
+    return <HataKutusu hata={hata} />
   }
 
   if (!kpi) {
@@ -263,6 +257,7 @@ export default function AnaPanel({ meta, tarihSecimi }) {
 
   return (
     <div className="sayfa-giris">
+      <SentetikBanner meta={meta} />
       {/* KPI kartları */}
       <div className="kpi-izgara">
         <KpiCard
@@ -328,7 +323,7 @@ export default function AnaPanel({ meta, tarihSecimi }) {
         <section className="kart cam kart-buyuk">
           <h2 className="kart-baslik">Fiyat Trendi</h2>
           <div className="kart-aciklama">Dönem bazında ortalama / en düşük / en yüksek fiyat</div>
-          <UyariKutusu meta={meta} />
+          
           <div ref={trendRef} className="grafik-kutu" />
         </section>
 
@@ -368,7 +363,7 @@ export default function AnaPanel({ meta, tarihSecimi }) {
               </div>
             </div>
           </div>
-          <UyariKutusu meta={meta} />
+          
           {sonFiyatlar.map((s, i) => (
             <div key={i} className="fiyat-satir">
               <div>

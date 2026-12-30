@@ -29,7 +29,7 @@ export default function MarkalarBolge() {
         setBolgeler(b.satirlar)
         setMatris(m.satirlar)
       })
-      .catch((e) => !iptal && setHata(e.message))
+      .catch((e) => !iptal && setHata(e))
     return () => {
       iptal = true
     }

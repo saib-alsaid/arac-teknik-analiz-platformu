@@ -11,6 +11,7 @@ import IsKurallari from './pages/IsKurallari'
 import { api } from './api'
 import { tarih } from './format'
 import { IkonGrafik } from './components/Ikonlar'
+import { HataKutusu } from './components/Durum'
 
 // Sayfa adları (kenar çubuğu ile aynı)
 const SAYFA_ADLARI = {
@@ -50,7 +51,7 @@ export default function App() {
     api
       .meta()
       .then(setMeta)
-      .catch((e) => setMetaHata(e.message))
+      .catch((e) => setMetaHata(e))
   }, [])
 
   const altBasliklar = {
@@ -77,16 +78,13 @@ export default function App() {
           altBaslik={altBaslik}
           tarihSecimi={tarihSecimi}
           setTarihSecimi={setTarihSecimi}
+          tarihGoster={aktifSayfa === 'panel' || aktifSayfa === 'fiyat'}
           csvAktif={aktifSayfa === 'panel'}
           onCsv={csvIndir}
         />
 
         {metaHata ? (
-          <div className="hata-kutusu">
-            Sunucu bilgisi alınamadı: <b>{metaHata}</b>
-            <br />
-            Backend'in çalıştığından emin olun.
-          </div>
+          <HataKutusu hata={metaHata} />
         ) : aktifSayfa === 'panel' ? (
           <AnaPanel meta={meta} tarihSecimi={tarihSecimi} />
         ) : aktifSayfa === 'markalar' ? (
@@ -98,7 +96,7 @@ export default function App() {
         ) : aktifSayfa === 'veri' ? (
           <VeriYonetimi meta={meta} />
         ) : aktifSayfa === 'sql' ? (
-          <SqlSorgulari />
+          <SqlSorgulari meta={meta} />
         ) : aktifSayfa === 'kurallar' ? (
           <IsKurallari />
         ) : (

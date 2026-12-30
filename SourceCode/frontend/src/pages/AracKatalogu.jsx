@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { api } from '../api'
 import { para, sayi, tarih } from '../format'
-import { BosDurum, HataKutusu, UyariKutusu, Yukleniyor } from '../components/Durum'
+import { BosDurum, HataKutusu, SentetikBanner, Yukleniyor } from '../components/Durum'
 
 // Araç Kataloğu: sunucu tarafı sayfalama + tüm filtreler (arama, marka, model,
 // kasa, çekiş, yakıt, bölge, yıl aralığı). Satıra tıklanınca detay penceresi açılır.
@@ -42,7 +42,7 @@ export default function AracKatalogu({ meta }) {
     api
       .metaFiltreler()
       .then((d) => !iptal && setFiltreListeleri(d))
-      .catch((e) => !iptal && setFiltreHata(e.message))
+      .catch((e) => !iptal && setFiltreHata(e))
     return () => {
       iptal = true
     }
@@ -73,7 +73,7 @@ export default function AracKatalogu({ meta }) {
     api
       .araclar({ ...uygulanan, sayfa, sayfaBoyut })
       .then((d) => !iptal && setVeri(d))
-      .catch((e) => !iptal && setHata(e.message))
+      .catch((e) => !iptal && setHata(e))
       .finally(() => !iptal && setYukleniyor(false))
     return () => {
       iptal = true
@@ -129,7 +129,7 @@ export default function AracKatalogu({ meta }) {
       const d = await api.aracDetay(ymmId)
       setDetay(d)
     } catch (e) {
-      setDetayHata(e.message)
+      setDetayHata(e)
     } finally {
       setDetayYukleniyor(false)
     }
@@ -378,7 +378,7 @@ export default function AracKatalogu({ meta }) {
 
                 {detay.fiyatlari?.length > 0 ? (
                   <>
-                    <UyariKutusu meta={meta} />
+                    <SentetikBanner meta={meta} />
                     <h3 style={{ margin: '14px 0 8px', fontSize: 15 }}>Fiyat Geçmişi (sentetik)</h3>
                     <div className="tablo-kutu">
                       <table className="tablo">

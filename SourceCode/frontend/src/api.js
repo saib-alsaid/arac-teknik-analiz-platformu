@@ -1,7 +1,16 @@
 // API çağrıları: tüm adresler /api altındadır; Vite bunları backend'e (5100) aktarır.
 
 async function getir(yol, secenek) {
-  const cevap = await fetch(yol, secenek)
+  let cevap
+  try {
+    cevap = await fetch(yol, secenek)
+  } catch {
+    // Bağlantı hatası (sunucu çalışmıyor/ağa ulaşılamıyor): durum 0 olarak işaretlenir;
+    // arayüz yalnızca bu durumda "backend çalışmıyor" ipucunu gösterir.
+    const hata = new Error("Backend'e bağlanılamadı.")
+    hata.status = 0
+    throw hata
+  }
   if (!cevap.ok) {
     // Backend Türkçe hata mesajı döndürdüyse onu göster, yoksa durum kodunu yaz
     let mesaj = `İstek başarısız (${cevap.status})`
@@ -11,7 +20,11 @@ async function getir(yol, secenek) {
     } catch {
       // JSON değilse üstteki varsayılan mesaj kalır
     }
-    throw new Error(mesaj)
+    const hata = new Error(mesaj)
+    // Vite proxy, backend kapaliyken 502 doner: bu da baglanti hatasidir (ipucu gosterilir)
+    hata.status = [502, 503, 504].includes(cevap.status) ? 0 : cevap.status
+    if (hata.status === 0) hata.message = "Backend'e bağlanılamadı."
+    throw hata
   }
   return cevap.json()
 }

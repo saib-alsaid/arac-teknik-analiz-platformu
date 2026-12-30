@@ -310,6 +310,20 @@ hiçbir yazma koşulmadı (doğrulandı: 311.437 araç / 411 marka / 20.000 fiya
       Uygulama ve rapor bu dosyalara bağımlı değil (kod/üretim scriptlerinde referans yok; rapor yalnızca
       `docs/ekran-goruntuleri/` ve `docs/er_onizleme.png` kullanır, ikisi de tracked teslim dosyalarıdır).
 
+## Push öncesi UI düzeltmeleri ✅ TAMAMLANDI
+
+- [x] Sentetik uyarı: kart başına tekrarlar kaldırıldı; sayfa başına tek tek-satır bant ("Detay" ile tam metin)
+      Panel/Fiyat/SQL'de, katalog detay penceresinde ve Veri Yönetimi fiyat bölümünde birer kez.
+- [x] Fiyat kimliği koruması: boş/geçersiz girişte düğme disabled + API'siz yerel doğrulama mesajı;
+      örnek kimlik gerçek araçla doğrulandı (73920154 = Porsche 911 1993, 4 fiyat kaydı).
+- [x] Hata mesajları: 404 yalnızca "Araç bulunamadı." gösterir; backend ipucu yalnızca gerçek bağlantı
+      hatasında (status 0; Vite proxy 502'si de bağlantı hatası sayılır) görünür. Tüm sayfalarda denetlendi.
+- [x] Tarih seçici yalnızca Panel/Fiyat'ta, CSV düğmesi yalnızca Panel'de görünür.
+- [x] Her sayfada boş/yanlış/geçerli girdiyle butonlar tarayıcıda denendi (marka arama, aynı-marka koruması,
+      yıl aralığı hatası, katalog temizleme, SQL bozuk parametre, kural denemeleri, araç/fiyat formları).
+- [x] Tüm testler yeniden koşuldu (ApiTest 48/48, TestYazma 55/55 test DB'de, TestIndexView 6/6),
+      ekran görüntüleri yenilendi, `Project_Report.pdf` yeniden üretildi, yerel commit atıldı (push yok).
+
 ## Phase 6 — Final teslim ✅ TAMAMLANDI
 
 - [x] Docx Bölüm 11-14 tekrar okundu ve iş planı buna göre kapatıldı.
