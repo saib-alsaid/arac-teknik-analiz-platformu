@@ -5,7 +5,7 @@ Veritabanı Yönetim Sistemleri dersi dönem projesi: SQL Server üzerinde 3NF i
 
 - **Grup üyeleri:** [DOLDURULACAK: 1. öğrenci adı ve numarası] • [DOLDURULACAK: 2. öğrenci adı ve numarası]
 - **Okul / bölüm / ders sorumlusu:** [DOLDURULACAK]
-- **GitHub deposu:** [DOLDURULACAK: repository bağlantısı]
+- **GitHub deposu:** https://github.com/saib-alsaid/arac-teknik-analiz-platformu
 
 > **ÖNEMLİ — Fiyat verisi sentetiktir:** `FiyatGecmisi` tablosu (20.000 kayıt) **gerçek piyasa verisi değildir**.
 > Fiyatlar, araç kimliğinden (`YmmID`) türetilen formülle üretilmiş **sentetik demo verisidir**; yalnızca SQL

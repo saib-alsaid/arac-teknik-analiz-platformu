@@ -377,7 +377,7 @@ def insa_et(histogram_yok=False):
                     "(3) .bak dosyası 197 MB olduğu için Database.bak.zip (27 MB) olarak paylaşılır; "
                     "zipli hâlin açılımı ve LFS/Release seçenekleri README'dedir."))
     hikaye.append(p("10. GitHub Bağlantısı ve Kaynakça", h1))
-    hikaye.append(mad("GitHub deposu: [DOLDURULACAK: repository bağlantısı]. İki üyenin de commit geçmişi bulunmalıdır."))
+    hikaye.append(mad("GitHub deposu: https://github.com/saib-alsaid/arac-teknik-analiz-platformu. İki üyenin de commit geçmişi bulunmalıdır (repo linki Phase 6 sonunda eklendi)."))
     hikaye.append(mad("Veri kaynağı: [DOLDURULACAK: CarDetails/tblMakes veri setinin bağlantısı ve lisansı]."))
     hikaye.append(mad("Microsoft SQL Server ve T-SQL belgeleri (learn.microsoft.com)."))
     hikaye.append(mad("ASP.NET Core, React, Vite ve Apache ECharts resmî belgeleri."))
