@@ -1,0 +1,43 @@
+# Veritabani yedekleri ve buyuk dosyalar
+# NOT: Ham .bak 197-224 MB oldugu icin commit EDILMEZ; onun yerine
+# sikistirilmis Database.bak.zip (27-31 MB, normal commit) paylasilir.
+*.bak
+*.mdf
+*.ldf
+
+# Tasarim referansi ve sartname (repoya girmez)
+*.mp4
+*.docx
+docs/design/
+docs/rapor_sayfa*.png
+
+# Gizli bilgiler / sifreler (asla commit edilmez)
+.env
+.env.*
+*.pfx
+*.key
+appsettings.local.json
+appsettings.Development.json
+secrets.json
+*secret*.json
+
+# .NET build ciktilari
+**/bin/
+**/obj/
+.vs/
+*.user
+
+# Node / frontend build ciktilari
+node_modules/
+dist/
+
+# Test ve gecici dosyalar
+*.log
+TestResults/
+
+# Isletim sistemi / editor
+Thumbs.db
+Desktop.ini
+.DS_Store
+.idea/
+*.suo

@@ -1,0 +1,411 @@
+1~Abarth
+2~AC
+3~Acura
+4~Advance Mixer
+5~Airstream
+6~Alfa Romeo
+7~Allard
+8~Allstate
+9~Alpine
+10~Alvis
+11~AM General
+12~AMC
+13~American Austin
+14~American Bantam
+15~American Coach
+16~American LaFrance
+17~Amphicar
+18~Apollo
+19~Apperson
+20~Ariel
+21~Armstrong-Siddeley
+22~Arnolt-Bristol
+23~Arnolt-MG
+24~Aston Martin
+25~Astra
+26~Asuna
+27~Auburn
+28~Audi
+29~Austin
+30~Austin Healey
+31~Autocar
+32~Autocar LLC.
+33~Avanti
+34~BAIC
+35~Bentley
+36~Bering
+37~Berkeley
+38~Bertone
+39~Biddle
+40~Bizzarrini
+41~Blackhawk
+42~Blue Bird
+43~BMW
+44~Bond
+45~Borgward
+46~Bricklin
+47~Bristol
+48~Bugatti
+49~Buick
+50~Bus & Coach Intl (BCI)
+51~BYD
+52~Cadillac
+53~Capacity Of Texas
+54~Case
+55~Caterpillar
+56~Chance Coach Transit Bus
+57~Chandler
+58~Changan
+59~Chanje
+60~Checker
+61~Chevrolet
+62~Chirey
+63~Chrysler
+64~Cisitalia
+65~Citroën
+66~Cleveland
+67~Coach House
+68~Coachmen
+69~Coda
+70~Cole
+71~Continental
+72~Cord
+73~Country Coach
+74~Country Coach Motorhome
+75~Crane Carrier
+76~Crosley
+77~Crown Coach
+78~Cunningham
+79~Daewoo
+80~DAF
+81~Daihatsu
+82~Daimler
+83~Damon
+84~Darrin
+85~Datsun
+86~Davis
+87~De Tomaso
+88~De Vaux
+89~Delage
+90~Delahaye
+91~Dellow
+92~DeLorean
+93~Dennis Eagle
+94~Denzel
+95~DeSoto
+96~Deutsch-Bonnet
+97~Diamond Reo
+98~Diana
+99~Dina
+100~Dina Transit Bus
+101~DKW
+102~Dodge
+103~Doretti
+104~Du Pont
+105~Dual-Ghia
+106~Duesenberg
+107~Duplex
+108~Durant
+109~Duryea
+110~Dynamax Corp
+111~Eagle
+112~Eagle Transit Buses
+113~Edsel
+114~El Dorado
+115~Elcar
+116~Elva
+117~Emergency One
+118~Entegra Coach
+119~Erskine
+120~Essex
+121~Evobus
+122~Excalibur
+123~Facel Vega
+124~Fairthorpe
+125~Falcon Knight
+126~Fargo
+127~FAW
+128~Federal Motors
+129~Ferrara
+130~Ferrari
+131~Fiat
+132~Fisker
+133~Fleetwood
+134~Flint
+135~Flxible Transit Bus
+136~Ford
+137~Forest River
+138~Foretravel Motorhome
+139~Foton
+140~Four Winds International
+141~Franklin
+142~Frazer
+143~Frazer Nash
+144~Freightliner
+145~FWD
+146~FWD Corporation
+147~Gardner
+148~Genesis
+149~Genesis Transit Buses
+150~Geo
+151~Giant
+152~Giant Motors
+153~Gillig
+154~Glas
+155~GMC
+156~Goggomobil
+157~Goliath
+158~Gordon-Keeble
+159~Graham
+160~Graham-Paige
+161~Grande West
+162~GreenPower Motors
+163~Griffith
+164~Gulf Stream
+165~Hansa
+166~Haynes
+167~HCS
+168~Healey
+169~Hendrickson
+170~Henry J
+171~Hertz
+172~Hillman
+173~Hino
+174~Hispano-Suiza
+175~Holiday Rambler
+176~Honda
+177~Hotchkiss
+178~HRG
+179~Hudson
+180~Humber
+181~Hummer
+182~Hupmobile
+183~Hyundai
+184~IC Corporation
+185~Indiana Phoenix
+186~INFINITI
+187~International Harvester
+188~Iso
+189~Isotta Fraschini
+190~Isuzu
+191~Itasca
+192~Iveco
+193~JAC
+194~Jaguar
+195~Jayco
+196~Jeep
+197~Jeffery
+198~Jensen
+199~Jewett
+200~JMC
+201~Jordan
+202~Jowett
+203~Kaiser
+204~Kalmar
+205~Karma
+206~Kenworth
+207~Kia
+208~Kimble Chassis
+209~Kissel
+210~Koenigsegg
+211~Kovatch
+212~Kurtis
+213~Lada
+214~Laforza
+215~Lagonda
+216~Lamborghini
+217~Lanchester
+218~Lancia
+219~Land Rover
+220~LaSalle
+221~Lea-Francis
+222~Leisure Travel
+223~Les Autobus MCI
+224~Lexington
+225~Lexus
+226~Lincoln
+227~Lion
+228~Lloyd
+229~Locomobile
+230~Lodal
+231~Lotus
+232~Lucid
+233~Mack
+234~Maico
+235~MAN
+236~Marathon
+237~Marauder
+238~Marcos
+239~Marmon
+240~Marmon Herrington
+241~Marquette
+242~MASA
+243~Maserati
+244~Mastretta
+245~Matra
+246~Maxim
+247~Maxwell
+248~Maybach
+249~Mazda
+250~McLaren
+251~Mercedes-Benz
+252~Mercury
+253~Merkur
+254~Messerschmitt
+255~Metropolitan
+256~MG
+257~Mini
+258~Mitsubishi
+259~Mitsubishi Fuso
+260~Mobility Ventures
+261~Monaco Coach
+262~Monteverdi
+263~Moon
+264~Moretti
+265~Morgan
+266~Morris
+267~Moskvich
+268~Motor Coach Industries
+269~Nardi
+270~Nash
+271~National RV
+272~Neoplan
+273~New Flyer
+274~Newmar
+275~Nexus
+276~Nissan
+277~North American Bus Industries (NABI)
+278~Nova Bus Corporation
+279~NSU
+280~Oakland
+281~Oldsmobile
+282~Omega
+283~Ontario Bus
+284~Opel
+285~Orion Bus
+286~Osca
+287~Oshkosh Motor Truck Co.
+288~Ottawa
+289~Packard
+290~Paige
+291~Panhard
+292~Panoz
+293~Panther
+294~Peerless
+295~Pegaso
+296~Peterbilt
+297~Peugeot
+298~Pierce Mfg. Inc.
+299~Pierce-Arrow
+300~Pleasure-Way
+301~Plymouth
+302~Polestar
+303~Pontiac
+304~Porsche
+305~Prevost
+306~Proterra
+307~Qvale
+308~Ram
+309~Rambler
+310~Reliant
+311~Renault
+312~Renegade
+313~Reo
+314~Rickenbacker
+315~Riley
+316~Rivian
+317~Roadmaster Rail
+318~Roadtrek
+319~Roamer
+320~Rockne
+321~Rollin
+322~Rolls-Royce
+323~Roosevelt
+324~Rosenbauer America
+325~Rover
+326~R-Vision
+327~Saab
+328~Sabra
+329~Saleen
+330~Salmson
+331~Saturn
+332~Savage
+333~Scania
+334~Scion
+335~Scripps Booth
+336~Seagrave Fire Apparatus
+337~Seat
+338~Shelby
+339~Sheridan
+340~Siata
+341~Simca
+342~Singer
+343~Skoda
+344~Smart
+345~Spartan Motors
+346~Spyker
+347~SRT
+348~SsangYong
+349~Standard
+350~Stanguellini
+351~Star
+352~Stearns Knight
+353~Sterling
+354~Sterling Truck
+355~Stevens-Duryea
+356~Stewart & Stevenson
+357~Studebaker
+358~Stutz
+359~Subaru
+360~Sunbeam
+361~Sutphen Corp.
+362~Suzuki
+363~Swallow
+364~Talbot-Lago
+365~Tatra
+366~Temsa Bus
+367~Terex / Terex Advance
+368~Tesla
+369~Think
+370~Thomas
+371~Thor Motor Coach
+372~Tiffin
+373~Toyopet
+374~Toyota
+375~Transportation Mfg Corp.
+376~Triumph
+377~Tucker
+378~Turner
+379~TVR
+380~UAZ
+381~UD
+382~Unimog
+383~Utilimaster
+384~VAM
+385~Van Hool
+386~Vauxhall
+387~Velie
+388~Vespa
+389~Viking
+390~Volkswagen
+391~Volvo
+392~VPG
+393~Wartburg
+394~Westcott
+395~Western RV
+396~Western Star
+397~Whippet
+398~White
+399~White/GMC
+400~Willys
+401~Windsor
+402~Winnebago
+403~Wolseley
+404~Workhorse
+405~Workhorse Custom Chassis
+406~Xos
+407~Yellow Cab
+408~Yugo
+409~Zacua
+410~Zeligson
+411~Zundapp
