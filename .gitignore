@@ -34,6 +34,7 @@ dist/
 # Test ve gecici dosyalar
 *.log
 TestResults/
+__pycache__/
 
 # Isletim sistemi / editor
 Thumbs.db
