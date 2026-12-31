@@ -9,7 +9,7 @@
      4. Performans indeksleri
      5. CRUD işlemleri (5 INSERT, 5 UPDATE, 5 DELETE)
      6. Görünümler / Views (3 adet)
-     7. İleri düzey analiz ve raporlama sorguları (15 adet)
+     7. İleri düzey analiz ve raporlama sorguları (16 adet)
      8. Son kontrol: tablo satır sayıları
 
    ÇALIŞTIRMA SIRASI (boş sunucu):
@@ -17,8 +17,8 @@
         Kaynak tablolar boşsa aktarım bölümü (3) uyarı basar ve 0 satır aktarır, script hata vermez.
      b) Gerçek veri için önce Data/ altındaki CSV'ler Scripts/VeriYukle.sql ile
         kaynak tablolara yüklenir, sonra bu dosya TEKRAR çalıştırılır (idempotent / korumalı).
-     c) Alternatif: AracAnalizDB.bak geri yüklenir (dosya 197 MB olduğu için GitHub'a
-        normal push edilemez; LFS/Release yolu Phase 6'da belirlenecek).
+     c) Alternatif: AracAnalizDB.bak geri yüklenir (dosya büyük olduğu için repoda
+        Database.bak.zip içinde sıkıştırılmış olarak paylaşılır).
 
    TEST NOTU: Bu dosya AracAnalizDB_Test üzerinde denenecekse dosyadaki tüm
    "AracAnalizDB" adları "AracAnalizDB_Test" olarak değiştirilir.
@@ -38,7 +38,7 @@ GO
 USE AracAnalizDB;
 GO
 
--- Kaynak tablolar: şemalar gerçek veritabanındaki haliyle (bkz. docs/PLAN.md)
+-- Kaynak tablolar: şemalar gerçek veritabanındaki haliyle
 IF OBJECT_ID(N'dbo.CarDetails', N'U') IS NULL
 BEGIN
     CREATE TABLE dbo.CarDetails (
@@ -214,7 +214,7 @@ BEGIN
     CREATE TABLE dbo.FiyatGecmisi (
         FiyatID         BIGINT IDENTITY(1,1) NOT NULL PRIMARY KEY,
         YmmID           BIGINT        NOT NULL REFERENCES dbo.Araclar(YmmID),
-        Tarih           DATE          NOT NULL,
+        Tarih           DATE          NOT NULL CONSTRAINT CK_FiyatGecmisi_Tarih CHECK (Tarih BETWEEN '2000-01-01' AND '2100-12-31'),
         TahminiFiyat    DECIMAL(12,2) NOT NULL CHECK (TahminiFiyat > 0),
         Kaynak          NVARCHAR(100) NOT NULL CONSTRAINT DF_FiyatGecmisi_Kaynak DEFAULT N'Analiz_Verisi',
         OlusturmaTarihi DATETIME2(0)  NOT NULL CONSTRAINT DF_FiyatGecmisi_Olusturma DEFAULT SYSDATETIME(),
@@ -223,9 +223,18 @@ BEGIN
 END;
 GO
 
+-- Mevcut veritabanları için tarih kısıtı (yukarıdaki CREATE yalnız yeni kurulumda çalışır)
+IF NOT EXISTS (SELECT 1 FROM sys.check_constraints
+               WHERE name = N'CK_FiyatGecmisi_Tarih'
+                 AND parent_object_id = OBJECT_ID(N'dbo.FiyatGecmisi'))
+    ALTER TABLE dbo.FiyatGecmisi
+        ADD CONSTRAINT CK_FiyatGecmisi_Tarih
+        CHECK (Tarih BETWEEN '2000-01-01' AND '2100-12-31');
+GO
+
 -- ============================================================================
 -- 3. HAM VERİDEN AKTARIM VE TEMİZLEME (CarDetails, tblMakes -> 3NF)
---    Kurallar gerçek veriyle Phase 1'de doğrulandı (bkz. docs/PROGRESS.md):
+--    Kurallar gerçek veriyle doğrulandı:
 --    - ymm_id metin ama tamamı sayısal -> TRY_CAST ile BIGINT; sayıya çevrilemeyen atlanır.
 --    - Yil 1900-2030 dışı satırlar Araclar'a ALINMAZ (5 satır: 1896-1899).
 --      Boyut tabloları (özellikle Modeller) TÜM kaynaktan doldurulur; bu yüzden
@@ -326,7 +335,7 @@ SELECT
     CASE WHEN c.NumDoors BETWEEN 1 AND 8 THEN c.NumDoors ELSE NULL END,
     c.Vehicle_Display_Name
 FROM dbo.CarDetails c
-JOIN dbo.Modeller mo ON mo.MarkaID = c.MakeID AND mo.ModelAdi = c.Model
+INNER JOIN dbo.Modeller mo ON mo.MarkaID = c.MakeID AND mo.ModelAdi = c.Model
 LEFT JOIN dbo.AltModeller am        ON am.AltModelAdi = c.Submodel
 LEFT JOIN dbo.DonanimPaketleri dp   ON dp.DonanimAdi = c.Trim
 LEFT JOIN dbo.KasaTipleri kt        ON kt.KasaTipiAdi = c.Body
@@ -342,9 +351,9 @@ WHERE c.Year BETWEEN 1900 AND 2030
 INSERT INTO dbo.AracBolgeleri (YmmID, BolgeID)
 SELECT a.YmmID, CAST(parca.[value] AS INT)
 FROM dbo.Araclar a
-JOIN dbo.CarDetails c ON TRY_CAST(c.ymm_id AS BIGINT) = a.YmmID
+INNER JOIN dbo.CarDetails c ON TRY_CAST(c.ymm_id AS BIGINT) = a.YmmID
 CROSS APPLY STRING_SPLIT(c.Region, '|') parca
-JOIN dbo.Bolgeler b ON b.BolgeID = TRY_CAST(parca.[value] AS INT)
+INNER JOIN dbo.Bolgeler b ON b.BolgeID = TRY_CAST(parca.[value] AS INT)
 WHERE NOT EXISTS (SELECT 1 FROM dbo.AracBolgeleri ab WHERE ab.YmmID = a.YmmID AND ab.BolgeID = CAST(parca.[value] AS INT));
 
 -- 3.8 FiyatGecmisi üretimi (yalnızca tablo boşsa; üretilmiş/tahmini veridir)
@@ -492,8 +501,8 @@ SELECT
     mo2.BeslemeTipi,
     a.GuncellemeTarihi
 FROM dbo.Araclar a
-JOIN dbo.Modeller mo           ON mo.ModelID = a.ModelID
-JOIN dbo.Markalar m            ON m.MarkaID = mo.MarkaID
+INNER JOIN dbo.Modeller mo           ON mo.ModelID = a.ModelID
+INNER JOIN dbo.Markalar m            ON m.MarkaID = mo.MarkaID
 LEFT JOIN dbo.AltModeller am   ON am.AltModelID = a.AltModelID
 LEFT JOIN dbo.DonanimPaketleri dp ON dp.DonanimID = a.DonanimID
 LEFT JOIN dbo.KasaTipleri kt   ON kt.KasaTipiID = a.KasaTipiID
@@ -527,14 +536,14 @@ SELECT
     MIN(fg.TahminiFiyat) AS EnDusukFiyat,
     MAX(fg.TahminiFiyat) AS EnYuksekFiyat
 FROM dbo.FiyatGecmisi fg
-JOIN dbo.Araclar a   ON a.YmmID = fg.YmmID
-JOIN dbo.Modeller mo ON mo.ModelID = a.ModelID
-JOIN dbo.Markalar m  ON m.MarkaID = mo.MarkaID
+INNER JOIN dbo.Araclar a   ON a.YmmID = fg.YmmID
+INNER JOIN dbo.Modeller mo ON mo.ModelID = a.ModelID
+INNER JOIN dbo.Markalar m  ON m.MarkaID = mo.MarkaID
 GROUP BY fg.Tarih, m.MarkaAdi;
 GO
 
 -- ============================================================================
--- 7. İLERİ DÜZEY ANALİZ VE RAPORLAMA SORGULARI (15 ADET)
+-- 7. İLERİ DÜZEY ANALİZ VE RAPORLAMA SORGULARI (16 ADET)
 --    Her sorguda: numara, ad, amaç, teknik ve parametreler yorum satırında yazılıdır.
 --    PARAMETRELER (varsayılanlar gerçek verideki dönemlerdir, değiştirilebilir):
 -- ============================================================================
@@ -551,8 +560,8 @@ SELECT TOP (10)
     m.MarkaAdi,
     COUNT(a.YmmID) AS ToplamArac
 FROM dbo.Araclar a
-JOIN dbo.Modeller mo ON mo.ModelID = a.ModelID
-JOIN dbo.Markalar m  ON m.MarkaID = mo.MarkaID
+INNER JOIN dbo.Modeller mo ON mo.ModelID = a.ModelID
+INNER JOIN dbo.Markalar m  ON m.MarkaID = mo.MarkaID
 GROUP BY m.MarkaAdi
 ORDER BY ToplamArac DESC;
 
@@ -564,23 +573,24 @@ SELECT TOP (50)
     fg.Tarih,
     fg.TahminiFiyat
 FROM dbo.FiyatGecmisi fg
-JOIN dbo.Araclar a ON a.YmmID = fg.YmmID
+INNER JOIN dbo.Araclar a ON a.YmmID = fg.YmmID
 WHERE fg.TahminiFiyat > (SELECT AVG(TahminiFiyat) FROM dbo.FiyatGecmisi)
 ORDER BY fg.TahminiFiyat DESC;
 
--- Sorgu 3: Hiç araç kaydı bulunmayan markalar
--- Amaç: Kataloğa hiç araç girmemiş markaları bulmak.
--- Teknik: LEFT JOIN, IS NULL
--- Not: Gerçek veride 411 markanın tamamının aracı vardır; sorgu boş sonuç döndürür.
---      Bu, test markası eklendiğinde (Bölüm 5) anlamlı hale gelir; bu haliyle de
---      "boş sonuç" senaryosu olarak raporda açıklanmıştır.
+-- Sorgu 3: Hiç fiyat kaydı olmayan markalar
+-- Amaç: Kataloğundaki araçların hiçbiri için fiyat geçmişi üretilmemiş markaları bulmak.
+-- Teknik: Korelasyonlu alt sorgu (NOT EXISTS), INNER JOIN (3 tablo)
 SELECT
     m.MarkaID,
     m.MarkaAdi
 FROM dbo.Markalar m
-LEFT JOIN dbo.Modeller mo ON mo.MarkaID = m.MarkaID
-LEFT JOIN dbo.Araclar a   ON a.ModelID = mo.ModelID
-WHERE a.YmmID IS NULL
+WHERE NOT EXISTS (
+    SELECT 1
+    FROM dbo.Modeller mo
+    INNER JOIN dbo.Araclar a   ON a.ModelID = mo.ModelID
+    INNER JOIN dbo.FiyatGecmisi fg ON fg.YmmID = a.YmmID
+    WHERE mo.MarkaID = m.MarkaID
+)
 ORDER BY m.MarkaAdi;
 
 -- Sorgu 4: Motor hacmine göre araç sınıflandırması
@@ -616,15 +626,15 @@ SELECT
     fg.TahminiFiyat,
     fg.Tarih
 FROM dbo.FiyatGecmisi fg
-JOIN dbo.Araclar a   ON a.YmmID = fg.YmmID
-JOIN dbo.Modeller mo ON mo.ModelID = a.ModelID
-JOIN dbo.Markalar m  ON m.MarkaID = mo.MarkaID
+INNER JOIN dbo.Araclar a   ON a.YmmID = fg.YmmID
+INNER JOIN dbo.Modeller mo ON mo.ModelID = a.ModelID
+INNER JOIN dbo.Markalar m  ON m.MarkaID = mo.MarkaID
 WHERE fg.Tarih = @TarihBitis
   AND fg.TahminiFiyat = (
       SELECT MAX(fg2.TahminiFiyat)
       FROM dbo.FiyatGecmisi fg2
-      JOIN dbo.Araclar a2   ON a2.YmmID = fg2.YmmID
-      JOIN dbo.Modeller mo2 ON mo2.ModelID = a2.ModelID
+      INNER JOIN dbo.Araclar a2   ON a2.YmmID = fg2.YmmID
+      INNER JOIN dbo.Modeller mo2 ON mo2.ModelID = a2.ModelID
       WHERE mo2.MarkaID = m.MarkaID
         AND fg2.Tarih = @TarihBitis
   )
@@ -645,9 +655,9 @@ SELECT TOP (15)
         AS DECIMAL(6,2)
     ) AS DegisimYuzdesi
 FROM dbo.FiyatGecmisi fg
-JOIN dbo.Araclar a   ON a.YmmID = fg.YmmID
-JOIN dbo.Modeller mo ON mo.ModelID = a.ModelID
-JOIN dbo.Markalar m  ON m.MarkaID = mo.MarkaID
+INNER JOIN dbo.Araclar a   ON a.YmmID = fg.YmmID
+INNER JOIN dbo.Modeller mo ON mo.ModelID = a.ModelID
+INNER JOIN dbo.Markalar m  ON m.MarkaID = mo.MarkaID
 WHERE fg.Tarih IN (@TarihBaslangic, @TarihBitis)
 GROUP BY m.MarkaAdi
 HAVING COUNT(DISTINCT fg.Tarih) >= 2
@@ -689,7 +699,7 @@ SELECT
     MIN(a.Yil) AS IlkYil,
     MAX(a.Yil) AS SonYil
 FROM dbo.KasaTipleri kt
-JOIN dbo.Araclar a ON a.KasaTipiID = kt.KasaTipiID
+INNER JOIN dbo.Araclar a ON a.KasaTipiID = kt.KasaTipiID
 WHERE kt.KasaTipiAdi LIKE N'%Sedan%'
    OR kt.KasaTipiAdi LIKE N'%Coupe%'
    OR kt.KasaTipiAdi LIKE N'%Wagon%'
@@ -710,8 +720,8 @@ SELECT
     MIN(fg.TahminiFiyat) AS EnDusukFiyat,
     MAX(fg.TahminiFiyat) AS EnYuksekFiyat
 FROM dbo.FiyatGecmisi fg
-JOIN dbo.Araclar a       ON a.YmmID = fg.YmmID
-JOIN dbo.CekisTipleri ct ON ct.CekisTipiID = a.CekisTipiID
+INNER JOIN dbo.Araclar a       ON a.YmmID = fg.YmmID
+INNER JOIN dbo.CekisTipleri ct ON ct.CekisTipiID = a.CekisTipiID
 GROUP BY ct.CekisTipiAdi
 ORDER BY OrtalamaFiyat DESC;
 
@@ -721,8 +731,8 @@ ORDER BY OrtalamaFiyat DESC;
 -- Parametreler: @TarihBitis, @EsikFiyat
 SELECT DISTINCT m.MarkaAdi
 FROM dbo.Markalar m
-JOIN dbo.Modeller mo ON mo.MarkaID = m.MarkaID
-JOIN dbo.Araclar a   ON a.ModelID = mo.ModelID
+INNER JOIN dbo.Modeller mo ON mo.MarkaID = m.MarkaID
+INNER JOIN dbo.Araclar a   ON a.ModelID = mo.ModelID
 WHERE a.YmmID IN (
     SELECT fg.YmmID
     FROM dbo.FiyatGecmisi fg
@@ -739,8 +749,8 @@ FROM dbo.Markalar m
 WHERE EXISTS (
     SELECT 1
     FROM dbo.FiyatGecmisi fg
-    JOIN dbo.Araclar a   ON a.YmmID = fg.YmmID
-    JOIN dbo.Modeller mo ON mo.ModelID = a.ModelID
+    INNER JOIN dbo.Araclar a   ON a.YmmID = fg.YmmID
+    INNER JOIN dbo.Modeller mo ON mo.ModelID = a.ModelID
     WHERE mo.MarkaID = m.MarkaID
       AND fg.Tarih = @TarihBitis
       AND fg.TahminiFiyat > @EsikFiyat
@@ -769,8 +779,8 @@ SELECT x.MarkaAdi, x.AracSayisi
 FROM (
     SELECT m.MarkaAdi, COUNT(*) AS AracSayisi
     FROM dbo.Araclar a
-    JOIN dbo.Modeller mo ON mo.ModelID = a.ModelID
-    JOIN dbo.Markalar m  ON m.MarkaID = mo.MarkaID
+    INNER JOIN dbo.Modeller mo ON mo.ModelID = a.ModelID
+    INNER JOIN dbo.Markalar m  ON m.MarkaID = mo.MarkaID
     GROUP BY m.MarkaAdi
     HAVING COUNT(*) >= 5000
 ) x
@@ -783,17 +793,42 @@ ORDER BY x.AracSayisi DESC;
 SELECT TOP (50)
     m.MarkaAdi, a.GosterimAdi, a.Yil
 FROM dbo.Araclar a
-JOIN dbo.Modeller mo ON mo.ModelID = a.ModelID
-JOIN dbo.Markalar m  ON m.MarkaID = mo.MarkaID
+INNER JOIN dbo.Modeller mo ON mo.ModelID = a.ModelID
+INNER JOIN dbo.Markalar m  ON m.MarkaID = mo.MarkaID
 WHERE m.MarkaAdi IN (N'Ford', N'Chevrolet', N'Toyota', N'BMW')
   AND a.Yil BETWEEN @YilBaslangic AND @YilBitis
   AND a.GosterimAdi LIKE N'%GT%'
 ORDER BY a.Yil DESC, a.GosterimAdi;
+
+-- Sorgu 16: Marka başına en pahalı ilk 3 araç (belirtilen tarihte)
+-- Amaç: Her markanın belirtilen dönemdeki en yüksek fiyatlı üç aracını görmek.
+-- Teknik: ROW_NUMBER() pencere fonksiyonu, INNER JOIN (4 tablo), alt sorguda süzme
+-- Parametre: @TarihBitis
+SELECT
+    MarkaAdi,
+    GosterimAdi,
+    TahminiFiyat,
+    Tarih
+FROM (
+    SELECT
+        m.MarkaAdi,
+        a.GosterimAdi,
+        fg.TahminiFiyat,
+        fg.Tarih,
+        ROW_NUMBER() OVER (PARTITION BY m.MarkaID ORDER BY fg.TahminiFiyat DESC) AS Sira
+    FROM dbo.FiyatGecmisi fg
+    INNER JOIN dbo.Araclar a   ON a.YmmID = fg.YmmID
+    INNER JOIN dbo.Modeller mo ON mo.ModelID = a.ModelID
+    INNER JOIN dbo.Markalar m  ON m.MarkaID = mo.MarkaID
+    WHERE fg.Tarih = @TarihBitis
+) s
+WHERE s.Sira <= 3
+ORDER BY s.MarkaAdi, s.TahminiFiyat DESC;
 GO
 
 -- ============================================================================
 -- 8. SON KONTROL: TABLO SATIR SAYILARI
---    Gerçek değerlerle karşılaştırma için docs/PROGRESS.md (Phase 1) tablosuna bakınız.
+--    Beklenen değerler: Araclar 311437, AracBolgeleri 484819, FiyatGecmisi 20000.
 -- ============================================================================
 SELECT N'Kaynak_CarDetails' AS Tablo, COUNT(*) AS SatirSayisi FROM dbo.CarDetails
 UNION ALL SELECT N'Kaynak_tblMakes', COUNT(*) FROM dbo.tblMakes

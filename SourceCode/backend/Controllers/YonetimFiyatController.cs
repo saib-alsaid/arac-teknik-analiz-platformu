@@ -57,6 +57,33 @@ public class YonetimFiyatController : ControllerBase
         }
     }
 
+    // PUT /api/yonetim/fiyatlar/{fiyatId} { tarih, tahminiFiyat }
+    [HttpPut("{fiyatId}")]
+    public async Task<IActionResult> Guncelle(long fiyatId, [FromBody] FiyatGuncelleDto govde)
+    {
+        if (govde.Tarih == default)
+            return BadRequest(new { mesaj = "Geçerli bir tarih seçilmelidir." });
+        if (govde.Tarih < new DateTime(2000, 1, 1) || govde.Tarih > new DateTime(2100, 12, 31))
+            return BadRequest(new { mesaj = "Geçersiz tarih: yıl 2000 ile 2100 arasında olmalıdır." });
+        if (govde.TahminiFiyat <= 0)
+            return BadRequest(new { mesaj = "Fiyat negatif olamaz; 0'dan büyük bir değer girin." });
+
+        using var conn = _baglanti.Ac();
+        try
+        {
+            var etkilenen = await conn.ExecuteAsync(
+                "UPDATE dbo.FiyatGecmisi SET Tarih = @Tarih, TahminiFiyat = @TahminiFiyat WHERE FiyatID = @fiyatId",
+                new { govde.Tarih, govde.TahminiFiyat, fiyatId });
+            if (etkilenen == 0)
+                return NotFound(new { mesaj = "Fiyat kaydı bulunamadı." });
+            return Ok(new { fiyatID = fiyatId, mesaj = "Fiyat kaydı güncellendi." });
+        }
+        catch (SqlException ex)
+        {
+            return HataCevir.Cevap(this, ex);
+        }
+    }
+
     // DELETE /api/yonetim/fiyatlar/{fiyatId}
     [HttpDelete("{fiyatId}")]
     public async Task<IActionResult> Sil(long fiyatId)
@@ -81,6 +108,13 @@ public class YonetimFiyatController : ControllerBase
 public class FiyatKayitDto
 {
     public long YmmID { get; set; }
+    public DateTime Tarih { get; set; }
+    public decimal TahminiFiyat { get; set; }
+}
+
+// Fiyat güncelleme gövdesi
+public class FiyatGuncelleDto
+{
     public DateTime Tarih { get; set; }
     public decimal TahminiFiyat { get; set; }
 }

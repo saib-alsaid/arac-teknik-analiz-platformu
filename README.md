@@ -1,7 +1,7 @@
 # Araç Teknik Analiz ve Piyasa Platformu
 
 Veritabanı Yönetim Sistemleri dersi dönem projesi: SQL Server üzerinde 3NF ilişkisel veritabanı,
-15 parametreli analiz sorgusu ve bu veritabanından beslenen React dashboard uygulaması.
+16 parametreli analiz sorgusu ve bu veritabanından beslenen React dashboard uygulaması.
 
 - **Grup üyeleri:** [DOLDURULACAK: 1. öğrenci adı ve numarası] • [DOLDURULACAK: 2. öğrenci adı ve numarası]
 - **Okul / bölüm / ders sorumlusu:** [DOLDURULACAK]
@@ -37,7 +37,7 @@ Veritabanı Yönetim Sistemleri dersi dönem projesi: SQL Server üzerinde 3NF i
 
 ### Yolu A — Yedekten geri yükleme (en hızlısı)
 
-`Database.bak.zip` (27 MB) içindeki `AracAnalizDB.bak` çıkarılır ve geri yüklenir:
+`Database.bak.zip` (31,5 MB) içindeki `AracAnalizDB.bak` çıkarılır ve geri yüklenir:
 
 ```powershell
 # 1) Zip'i acin, .bak dosyasini ornegin C:\Backup\ klasorune koyun.
@@ -63,9 +63,8 @@ sqlcmd -S .\SQLEXPRESS -E -i TumKodlar.sql
 ```
 
 > Ham `.bak` dosyası 197-224 MB'dir; GitHub tek dosyada 100 MiB üstünü engeller. Bu yüzden depo kökünde
-> sıkıştırılmış `Database.bak.zip` (~31 MB, güncel yedekten üretilip geri yüklenerek doğrulandı) normal
-> commit ile paylaşılır; Git LFS kurulumuna gerek kalmadı ve kaldırıldı. Video, şartname docx'i ve
-> ham `.bak` repoya girmez (`.gitignore`). Hiçbir şey bu repodan otomatik push edilmez.
+> sıkıştırılmış `Database.bak.zip` (31,5 MB) paylaşılır. Video, şartname docx'i ve
+> ham `.bak` repoya girmez (`.gitignore`).
 
 ## Çalıştırma
 
@@ -110,28 +109,28 @@ npm run dev
 README.md                  Bu dosya
 Project_Report.pdf         Proje raporu (docx Bolum 12)
 ER_Diagram.pdf             ER diyagrami (A3 yatay, Scripts/ErUret.py ile uretilir)
-TumKodlar.sql              Veritabani + aktarim + CRUD + view'lar + 15 sorgu
-Database.bak.zip           SQL Server yedegi (sikisik, 27 MB)
+TumKodlar.sql              Veritabani + aktarim + CRUD + view'lar + 16 sorgu
+Database.bak.zip           SQL Server yedegi (sikisik, 31,5 MB)
 SourceCode/
   backend/                 ASP.NET Core API (Dapper)
   frontend/                React + Vite dashboard
 Data/                      Kaynak CSV'ler ve bcp format dosyalari
 Scripts/                   VeriYukle.sql, IndexVeView.sql, ErUret.py, RaporUret.py
 tests/                     ApiTest.py, TestYazma.py, TestIndexView.py
-docs/                      PLAN.md, PROGRESS.md, ACIKLAMA.md, TEST.md, ekran-goruntuleri/
+docs/                      ACIKLAMA.md, TEST.md, ekran-goruntuleri/
 ```
 
 ## Testler
 
 ```powershell
-python tests\ApiTest.py         # 48 okuma kontrolu (backend calisirken)
-python tests\TestIndexView.py   # 6 drift kontrolu (view/indeksler dosya<->DB)
+python tests\ApiTest.py         # 49 okuma kontrolu (backend calisirken)
+python tests\TestIndexView.py   # 6 drift kontrolu (view/indeksler dosya<->DB, test veritabani)
 # Yazma testleri YALNIZCA test veritabanina karsi:
 $env:VeritabaniAdi='AracAnalizDB_Test'  # backend'i bu degiskenle baslatin, sonra:
-python tests\TestYazma.py       # 55 kontrol, sonunda sayilarin aynen kaldigini dogrular
+python tests\TestYazma.py       # 65 kontrol, sonunda sayilarin aynen kaldigini dogrular
 ```
 
-Senaryo tablosu (16 senaryo): `docs/TEST.md`.
+Senaryo tablosu (20 senaryo): `docs/TEST.md`.
 
 ## Canlı Uygulama Bağlantısı
 

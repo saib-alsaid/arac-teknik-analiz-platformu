@@ -98,6 +98,8 @@ kontrol("son-donem kayit=5000 uyari var", d.get("kayitSayisi") == 5000 and "sent
 fid, tid = ford["id"], toyota["id"]
 s, d = cagir("/api/fiyat/karsilastir", f"?markaAId={fid}&markaBId={tid}")
 kontrol("karsilastir Ford-Toyota 4 donem", s == 200 and len(d.get("satirlar", [])) == 4 and d.get("markaA") == "Ford" and d.get("markaB") == "Toyota", str(d)[:150])
+s, d = cagir("/api/fiyat/karsilastir", f"?markaAId={fid}&markaBId={tid}")
+kontrol("karsilastir Ford kaydi>0 Toyota kaydi=0 doner", d.get("markaAKayitSayisi", 0) > 0 and d.get("markaBKayitSayisi") == 0, str(d)[:200])
 s, d = cagir("/api/fiyat/karsilastir", f"?markaAId={fid}&markaBId={fid}")
 kontrol("karsilastir ayni marka -> 400", s == 400, str(s))
 s, d = cagir("/api/fiyat/karsilastir")

@@ -15,6 +15,13 @@ import { HataKutusu, SentetikBanner } from '../components/Durum'
 // Grafik renkleri (tema ile aynı palet)
 const RENKLER = ['#8b7cf6', '#4fd1e8', '#f062a6', '#34d399', '#f5b454', '#60a5fa', '#a78bfa']
 
+const AYLAR = ['Oca', 'Şub', 'Mar', 'Nis', 'May', 'Haz', 'Tem', 'Ağu', 'Eyl', 'Eki', 'Kas', 'Ara']
+// Eksen etiketi için kısa tarih ("Eyl 2026"): uzun etiket son noktada kırpılıyordu.
+function kisaTarih(iso) {
+  const d = new Date(iso)
+  return `${AYLAR[d.getMonth()]} ${d.getFullYear()}`
+}
+
 export default function AnaPanel({ meta, tarihSecimi }) {
   const [kpi, setKpi] = useState(null)
   const [trend, setTrend] = useState([])
@@ -115,13 +122,13 @@ export default function AnaPanel({ meta, tarihSecimi }) {
         textStyle: { color: '#c6c9de' },
         data: ['Ortalama', 'En Düşük', 'En Yüksek'],
       },
-      grid: { left: 8, right: 12, top: 36, bottom: 4, containLabel: true },
+      grid: { left: 8, right: 36, top: 36, bottom: 4, containLabel: true },
       xAxis: {
         type: 'category',
         boundaryGap: false,
-        data: trend.map((t) => tarih(t.tarih)),
+        data: trend.map((t) => kisaTarih(t.tarih)),
         axisLine: { lineStyle: { color: 'rgba(255,255,255,0.15)' } },
-        axisLabel: { color: '#9aa0bd' },
+        axisLabel: { color: '#9aa0bd', hideOverlap: true },
       },
       yAxis: {
         type: 'value',
@@ -259,7 +266,7 @@ export default function AnaPanel({ meta, tarihSecimi }) {
     <div className="sayfa-giris">
       <SentetikBanner meta={meta} />
       {/* KPI kartları */}
-      <div className="kpi-izgara">
+      <div className="kpi-izgara kpi-izgara-6">
         <KpiCard
           baslik="Toplam Araç"
           deger={kpi.toplamArac}

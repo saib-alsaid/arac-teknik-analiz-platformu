@@ -52,8 +52,8 @@ SELECT
     mo2.BeslemeTipi,
     a.GuncellemeTarihi
 FROM dbo.Araclar a
-JOIN dbo.Modeller mo           ON mo.ModelID = a.ModelID
-JOIN dbo.Markalar m            ON m.MarkaID = mo.MarkaID
+INNER JOIN dbo.Modeller mo           ON mo.ModelID = a.ModelID
+INNER JOIN dbo.Markalar m            ON m.MarkaID = mo.MarkaID
 LEFT JOIN dbo.AltModeller am   ON am.AltModelID = a.AltModelID
 LEFT JOIN dbo.DonanimPaketleri dp ON dp.DonanimID = a.DonanimID
 LEFT JOIN dbo.KasaTipleri kt   ON kt.KasaTipiID = a.KasaTipiID
@@ -87,8 +87,8 @@ SELECT
     MIN(fg.TahminiFiyat) AS EnDusukFiyat,
     MAX(fg.TahminiFiyat) AS EnYuksekFiyat
 FROM dbo.FiyatGecmisi fg
-JOIN dbo.Araclar a   ON a.YmmID = fg.YmmID
-JOIN dbo.Modeller mo ON mo.ModelID = a.ModelID
-JOIN dbo.Markalar m  ON m.MarkaID = mo.MarkaID
+INNER JOIN dbo.Araclar a   ON a.YmmID = fg.YmmID
+INNER JOIN dbo.Modeller mo ON mo.ModelID = a.ModelID
+INNER JOIN dbo.Markalar m  ON m.MarkaID = mo.MarkaID
 GROUP BY fg.Tarih, m.MarkaAdi;
 GO

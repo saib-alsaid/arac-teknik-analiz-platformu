@@ -7,5 +7,7 @@
   <ItemGroup>
     <PackageReference Include="Dapper" Version="2.1.100" />
     <PackageReference Include="Microsoft.Data.SqlClient" Version="8.0.0" />
+    <!-- NU1903: SqlClient'in getirdiği savunmasız Cryptography sürümünü yamalı sürümle değiştirir -->
+    <PackageReference Include="Microsoft.Bcl.Cryptography" Version="10.0.16" />
   </ItemGroup>
 </Project>

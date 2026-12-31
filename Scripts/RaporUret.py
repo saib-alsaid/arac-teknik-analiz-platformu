@@ -158,7 +158,7 @@ def insa_et(histogram_yok=False):
                     "SQL ile en az 10 ileri düzey analiz problemi çözmek ve sonuçları web dashboard'ı üzerinden "
                     "dinamik olarak göstermek; yazma işlemlerini de aynı ekrandan, kurallarına uygun yapmak."))
     hikaye.append(p("<b>Kapsam:</b> 12 tablolu 3NF şema, kaynak veriden otomatik aktarım ve temizleme, "
-                    "3 view, 15 parametreli analiz sorgusu, ASP.NET Core API, React dashboard (7 sayfa), "
+                    f"3 view, {len(sorgular)} parametreli analiz sorgusu, ASP.NET Core API, React dashboard (7 sayfa), "
                     "13 canlı iş kuralı denemesi, otomatik testler ve bu rapor."))
     hikaye.append(p("<b>İhtiyaç analizi:</b> (i) Marka/model/arac hiyerarşisi ve boyut tablolarıyla tekrar önleme, "
                     "(ii) çok-çok bölge ilişkisinin köprü tabloyla doğru modellenmesi, (iii) dönem bazlı fiyat "
@@ -171,7 +171,7 @@ def insa_et(histogram_yok=False):
         ["Backend", "ASP.NET Core (.NET 10) + Dapper", "Parametreli sorgular; serbest SQL yoktur"],
         ["Frontend", "React + Vite (JavaScript)", "Sayfalar: Ana Panel, Markalar, Fiyat, Katalog, Veri, SQL, Kurallar"],
         ["Görsellestirme", "Apache ECharts", "Alan, donut, çubuk, ısı haritası ve histogram grafikleri"],
-        ["Test", "Python (urllib) + sqlcmd", "ApiTest (48), TestYazma (55), TestIndexView (6) kontrol"],
+        ["Test", "Python (urllib) + sqlcmd", "ApiTest (49), TestYazma (65), TestIndexView (6) kontrol"],
     ], [3.2 * cm, 5.2 * cm, 8.8 * cm]))
     hikaye.append(Spacer(1, 0.3 * cm))
     hikaye.append(p("Tasarım dili, proje klasöründeki kısa ekran kaydından (Starloom şablonu) alınmıştır: "
@@ -236,7 +236,8 @@ def insa_et(histogram_yok=False):
         ParagraphStyle("formul", parent=kod, fontSize=9, leading=13,
                        borderPadding=(8, 8, 8), backColor=colors.HexColor("#FFF4E0"))))
     hikaye.append(p("Özgün üretim kodu repoda yoktur; yukarıdaki formül veriden tersine mühendislikle çıkarılmış "
-                    "ve tüm satırlarda kanıtlanmıştır. Arayüzde her fiyat kartında bu uyarı görünür; "
+                    "ve tüm satırlarda kanıtlanmıştır. Arayüzde fiyat içeren sayfalarda tek satırlık bir sentetik "
+                    "uyarı bandı görünür (ayrıntısı Detay ile açılır); "
                     "para birimi sembolü kullanılmaz (sayılar sembolsüzdür)."))
 
     # ---- 5. Veritabani tasarimi ----
@@ -302,19 +303,19 @@ def insa_et(histogram_yok=False):
 
     # ---- 6. SQL sorgulari ----
     hikaye.append(p("6. SQL Sorguları ve İleri Düzey Problem Çözümleri", h1))
-    hikaye.append(p("TumKodlar.sql Bölüm 6'da 3 view, Bölüm 7'de 15 analiz sorgusu bulunur. Her sorgu "
+    hikaye.append(p(f"TumKodlar.sql Bölüm 6'da 3 view, Bölüm 7'de {len(sorgular)} analiz sorgusu bulunur. Her sorgu "
                     "dosyada amaç ve teknik yorumuyla yer alır; SQL sayfası bu sorguları dosyanın kendisinden "
                     "okur. Parametreler dosya başındaki DECLARE değerlerinden gelir ve Dapper ile bağlanır."))
     hikaye.append(tabla([
         ["Teknik (docx Bölüm 6)", "Asgari", "Dosyadaki"],
         ["INSERT / UPDATE / DELETE", "5 / 5 / 5", "19 / 5 / 6 ifade"],
-        ["WHERE / ORDER BY", "5 / 3", "62 / 16"],
+        ["WHERE / ORDER BY", "5 / 3", "66 / 18"],
         ["DISTINCT", "3", "14 (SELECT DISTINCT 9)"],
-        ["LIKE, BETWEEN, IN (toplam)", "5", "15 + 8 + 3"],
-        ["INNER JOIN / LEFT JOIN / 3+ tablo JOIN", "5 / 3 / 3", "çok sayıda / 20 / ≥3 sorgu"],
+        ["LIKE, BETWEEN, IN (toplam)", "5", "15 + 10 + 3"],
+        ["INNER JOIN / LEFT JOIN / 3+ tablo JOIN", "5 / 3 / 3", "35 / 18 / 10 sorguda"],
         ["GROUP BY / HAVING", "5 / 3", "10 / 4"],
         ["COUNT, SUM, AVG, MIN, MAX", "her birinden 1", "29 / 1 / 9 / 4 / 6"],
-        ["Alt sorgu / Korelasyonlu alt sorgu", "5 / 2", "6 / 2"],
+        ["Alt sorgu / Korelasyonlu alt sorgu", "5 / 2", "8 / 3"],
         ["CASE WHEN / View", "3 / 3", "3 sorguda / 3 view"],
     ], [7.0 * cm, 3.4 * cm, 6.8 * cm]))
     for s in sorgular:
@@ -349,35 +350,34 @@ def insa_et(histogram_yok=False):
 
     # ---- 8. Testler ----
     hikaye.append(p("8. Test Senaryoları ve Sonuçları", h1))
-    hikaye.append(p("Ayrıntılı senaryo tablosu docs/TEST.md dosyasındadır (16 senaryo; CRUD, filtreleme, "
+    hikaye.append(p(f"Ayrıntılı senaryo tablosu docs/TEST.md dosyasındadır ({len(testler)} senaryo; CRUD, filtreleme, "
                     "sorgulama, raporlama, hatalı giriş ve boş sonuç kapsanır). Otomatik testler toplam "
-                    "109 kontrol koşar (ApiTest 48 + TestYazma 55 + TestIndexView 6) ve yazma testleri "
+                    "120 kontrol koşar (ApiTest 49 + TestYazma 65 + TestIndexView 6) ve yazma testleri "
                     "yalnızca AracAnalizDB_Test üzerinde çalışır; sonunda satır sayıları değişmez."))
-    test_tablosu = [["No", "Amaç", "Beklenen", "Gerçekleşen", "Sonuç"]]
+    test_tablosu = [["No", "Amaç", "İşlem", "Beklenen", "Gerçekleşen", "Sonuç"]]
     for t in testler:
         # TEST.md sutunlari: No | Amac | Islem | Beklenen | Gerceklesen | Sonuc
         test_tablosu.append([
-            Paragraph(t[0], govde), Paragraph(t[1], govde), Paragraph(t[3], govde),
-            Paragraph(t[4], govde), Paragraph(t[5], govde),
+            Paragraph(t[0], govde), Paragraph(t[1], govde), Paragraph(t[2], govde),
+            Paragraph(t[3], govde), Paragraph(t[4], govde), Paragraph(t[5], govde),
         ])
-    hikaye.append(tabla(test_tablosu, [1.0 * cm, 4.6 * cm, 4.2 * cm, 5.4 * cm, 2.0 * cm], font=8))
+    hikaye.append(tabla(test_tablosu, [1.15 * cm, 3.3 * cm, 4.25 * cm, 3.35 * cm, 3.8 * cm, 1.3 * cm], font=7.5))
 
     # ---- 9. Gorev dagilimi, sonuc, kaynakca ----
     hikaye.append(p("9. Görev Dağılımı, Sonuç ve Değerlendirme", h1))
     hikaye.append(p("<b>Görev dağılımı:</b> [DOLDURULACAK: her öğrencinin üstlendiği işler tablo hâlinde yazılacaktır "
                     "(ör. veritabanı/SQL tarafı, backend tarafı, frontend tarafı, test ve rapor). "
                     "Her iki öğrencinin de GitHub katkısı commit geçmişinde görünmelidir.]"))
-    hikaye.append(p("<b>Sonuç:</b> Ham katalog verisi 3NF şemaya aktarılmış; 15 parametreli analiz sorgusu, "
+    hikaye.append(p(f"<b>Sonuç:</b> Ham katalog verisi 3NF şemaya aktarılmış; {len(sorgular)} parametreli analiz sorgusu, "
                     "izlenebilir tek-kaynak SQL sayfası, CRUD ekranları ve 13 canlı iş kuralı denemesiyle "
                     "bütünlüklü bir uygulama ortaya çıkmıştır. Temiz kurulum testi, projenin boş bir "
                     "veritabanında TumKodlar.sql + Data/ CSV'leriyle birebir sayılara ulaştığını göstermiştir."))
     hikaye.append(p("<b>Dürüst sınırlamalar:</b> (1) Anahtar kelime araması '%..%' taraması nedeniyle bu "
                     "Express kurulumunda ~1,3 sn sürer (tek taramaya indirildi; Full-Text kapalıdır, "
                     "covering indeks kazanç getirmedi). (2) Fiyat verisi sentetiktir; piyasa çıkarımı yapılamaz. "
-                    "(3) .bak dosyası 197 MB olduğu için Database.bak.zip (27 MB) olarak paylaşılır; "
-                    "zipli hâlin açılımı ve LFS/Release seçenekleri README'dedir."))
+                    "(3) .bak dosyası büyük olduğu için Database.bak.zip (31,5 MB) olarak paylaşılır."))
     hikaye.append(p("10. GitHub Bağlantısı ve Kaynakça", h1))
-    hikaye.append(mad("GitHub deposu: https://github.com/saib-alsaid/arac-teknik-analiz-platformu. İki üyenin de commit geçmişi bulunmalıdır (repo linki Phase 6 sonunda eklendi)."))
+    hikaye.append(mad("GitHub deposu: https://github.com/saib-alsaid/arac-teknik-analiz-platformu. İki üyenin de commit geçmişi bulunmalıdır."))
     hikaye.append(mad("Veri kaynağı: [DOLDURULACAK: CarDetails/tblMakes veri setinin bağlantısı ve lisansı]."))
     hikaye.append(mad("Microsoft SQL Server ve T-SQL belgeleri (learn.microsoft.com)."))
     hikaye.append(mad("ASP.NET Core, React, Vite ve Apache ECharts resmî belgeleri."))

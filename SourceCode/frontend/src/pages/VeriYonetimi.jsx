@@ -492,6 +492,9 @@ function FiyatKisim({ meta, bildir }) {
   const [hata, setHata] = useState(null)
   const [tarihInput, setTarihInput] = useState('')
   const [fiyatInput, setFiyatInput] = useState('')
+  const [duzenleId, setDuzenleId] = useState(null)
+  const [duzenleTarih, setDuzenleTarih] = useState('')
+  const [duzenleFiyat, setDuzenleFiyat] = useState('')
   const [silOnayId, setSilOnayId] = useState(null)
   const [islemSuruyor, setIslemSuruyor] = useState(false)
 
@@ -532,6 +535,32 @@ function FiyatKisim({ meta, bildir }) {
       bildir('basari', sonuc.mesaj)
       setTarihInput('')
       setFiyatInput('')
+      await getir(secili.arac.ymmID)
+    } catch (err) {
+      bildir('hata', err.message)
+    } finally {
+      setIslemSuruyor(false)
+    }
+  }
+
+  function duzenleBasla(f) {
+    setDuzenleId(f.fiyatID)
+    setDuzenleTarih(f.tarih.slice(0, 10))
+    setDuzenleFiyat(String(f.tahminiFiyat))
+    setSilOnayId(null)
+  }
+
+  async function guncelle(e) {
+    e.preventDefault()
+    if (duzenleId === null) return
+    setIslemSuruyor(true)
+    try {
+      const sonuc = await api.fiyatGuncelle(duzenleId, {
+        tarih: duzenleTarih,
+        tahminiFiyat: Number(duzenleFiyat),
+      })
+      bildir('basari', sonuc.mesaj)
+      setDuzenleId(null)
       await getir(secili.arac.ymmID)
     } catch (err) {
       bildir('hata', err.message)
@@ -620,20 +649,43 @@ function FiyatKisim({ meta, bildir }) {
                 <tbody>
                   {secili.fiyatlari.map((f) => (
                     <tr key={f.fiyatID}>
-                      <td>{tarih(f.tarih)}</td>
-                      <td className="tablo-sayi">{para(f.tahminiFiyat)}</td>
-                      <td>{f.kaynak}</td>
-                      <td>
-                        {silOnayId === f.fiyatID ? (
-                          <span style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
-                            <span style={{ color: '#ffb3d1', fontSize: 13 }}>Emin misiniz?</span>
-                            <button className="dugme" disabled={islemSuruyor} onClick={() => sil(f.fiyatID)}>Evet, sil</button>
-                            <button className="dugme" onClick={() => setSilOnayId(null)}>Vazgeç</button>
-                          </span>
-                        ) : (
-                          <button className="dugme" onClick={() => setSilOnayId(f.fiyatID)}>Sil</button>
-                        )}
-                      </td>
+                      {duzenleId === f.fiyatID ? (
+                        <>
+                          <td>
+                            <input type="date" value={duzenleTarih} onChange={(e) => setDuzenleTarih(e.target.value)} aria-label="Tarih" />
+                          </td>
+                          <td className="tablo-sayi">
+                            <input type="number" step="0.01" value={duzenleFiyat} onChange={(e) => setDuzenleFiyat(e.target.value)} aria-label="Tahmini fiyat" style={{ width: 130 }} />
+                          </td>
+                          <td>{f.kaynak}</td>
+                          <td>
+                            <span style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
+                              <button className="dugme dugme-vurgu" disabled={islemSuruyor || !duzenleTarih || !duzenleFiyat} onClick={guncelle}>Kaydet</button>
+                              <button className="dugme" disabled={islemSuruyor} onClick={() => setDuzenleId(null)}>Vazgeç</button>
+                            </span>
+                          </td>
+                        </>
+                      ) : (
+                        <>
+                          <td>{tarih(f.tarih)}</td>
+                          <td className="tablo-sayi">{para(f.tahminiFiyat)}</td>
+                          <td>{f.kaynak}</td>
+                          <td>
+                            <span style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
+                              <button className="dugme" disabled={islemSuruyor} onClick={() => duzenleBasla(f)}>Düzenle</button>
+                              {silOnayId === f.fiyatID ? (
+                                <>
+                                  <span style={{ color: '#ffb3d1', fontSize: 13 }}>Emin misiniz?</span>
+                                  <button className="dugme" disabled={islemSuruyor} onClick={() => sil(f.fiyatID)}>Evet, sil</button>
+                                  <button className="dugme" onClick={() => setSilOnayId(null)}>Vazgeç</button>
+                                </>
+                              ) : (
+                                <button className="dugme" onClick={() => setSilOnayId(f.fiyatID)}>Sil</button>
+                              )}
+                            </span>
+                          </td>
+                        </>
+                      )}
                     </tr>
                   ))}
                 </tbody>

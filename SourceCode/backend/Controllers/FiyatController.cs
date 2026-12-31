@@ -85,10 +85,25 @@ public class FiyatController : ControllerBase
             ORDER BY fg.Tarih",
             new { a = markaAId, b = markaBId, baslangic, bitis });
 
+        // Seçili aralıkta her markanın kaç fiyat kaydı var? (yoksa arayüz bunu açıkça söyler)
+        var sayilar = await conn.QueryAsync<MarkaKayitSayiDto>(
+            @"SELECT mo.MarkaID, COUNT(*) AS KayitSayisi
+              FROM dbo.FiyatGecmisi fg
+              JOIN dbo.Araclar a   ON a.YmmID = fg.YmmID
+              JOIN dbo.Modeller mo ON mo.ModelID = a.ModelID
+              WHERE mo.MarkaID IN (@a, @b)
+                AND (@baslangic IS NULL OR fg.Tarih >= @baslangic)
+                AND (@bitis IS NULL OR fg.Tarih <= @bitis)
+              GROUP BY mo.MarkaID",
+            new { a = markaAId, b = markaBId, baslangic, bitis });
+        int KayitSayisiBul(int id) => sayilar.FirstOrDefault(s => s.MarkaID == id)?.KayitSayisi ?? 0;
+
         return Ok(new
         {
             markaA = markaA.MarkaAdi,
             markaB = markaB.MarkaAdi,
+            markaAKayitSayisi = KayitSayisiBul(markaAId.Value),
+            markaBKayitSayisi = KayitSayisiBul(markaBId.Value),
             fiyatUyari = FiyatUyari.Metin,
             fiyatYilNotu = FiyatUyari.YilNotu,
             satirlar
@@ -225,6 +240,12 @@ public class MarkaAdDto
 {
     public int MarkaID { get; init; }
     public string MarkaAdi { get; init; } = "";
+}
+
+public class MarkaKayitSayiDto
+{
+    public int MarkaID { get; init; }
+    public int KayitSayisi { get; init; }
 }
 
 public class KarsilastirmaDto

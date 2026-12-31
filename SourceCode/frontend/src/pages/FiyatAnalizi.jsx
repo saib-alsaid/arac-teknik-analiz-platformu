@@ -6,7 +6,14 @@ import { BosDurum, HataKutusu, SentetikBanner, Yukleniyor } from '../components/
 
 // Fiyat Analizi: iki marka karşılaştırması, dönem değişimi (%), histogram ve
 // yakıt/çekiş istatistikleri. Fiyatların tamamı sentetik demo verisidir;
-// uyarı kutusu her fiyat kartında görünür, farklar piyasa sonucu değildir.
+// uyarı bandı sayfa üstünde tek kez görünür, farklar piyasa sonucu değildir.
+
+const AYLAR = ['Oca', 'Şub', 'Mar', 'Nis', 'May', 'Haz', 'Tem', 'Ağu', 'Eyl', 'Eki', 'Kas', 'Ara']
+// Eksen etiketi için kısa tarih ("Eyl 2026"): uzun etiket son noktada kırpılıyordu.
+function kisaTarih(iso) {
+  const d = new Date(iso)
+  return `${AYLAR[d.getMonth()]} ${d.getFullYear()}`
+}
 export default function FiyatAnalizi({ meta, tarihSecimi }) {
   const [markalar, setMarkalar] = useState([])
   const [markaAId, setMarkaAId] = useState(null)
@@ -30,17 +37,20 @@ export default function FiyatAnalizi({ meta, tarihSecimi }) {
   const baslangic = useMemo(() => secimeGoreBaslangic(meta, tarihSecimi), [meta, tarihSecimi])
   const bitis = meta?.enSonFiyatTarihi ? meta.enSonFiyatTarihi.slice(0, 10) : null
 
-  // Marka listesi + varsayılan seçimler (Ford ve Toyota; yoksa ilk ikisi)
+  // Marka listesi + varsayılan seçimler: fiyat verisi olan markalardan seçilir
+  // (bazı markalarda hiç fiyat kaydı yoktur; örn. varsayılan karşılaştırma boş seriyle açılırdı).
   useEffect(() => {
     let iptal = false
-    api
-      .metaFiltreler()
-      .then((d) => {
+    Promise.all([api.metaFiltreler(), api.fiyatDegisim().catch(() => ({ satirlar: [] }))])
+      .then(([d, deg]) => {
         if (iptal) return
         setMarkalar(d.markalar)
+        const verili = (deg.satirlar || []).map((s) => s.markaAdi)
+        const tercih = ['Ford', 'Chevrolet', 'BMW'].filter((ad) => verili.includes(ad))
+        const adaylar = [...tercih, ...verili.filter((ad) => !tercih.includes(ad))]
         const bul = (ad) => d.markalar.find((m) => m.ad === ad)?.id ?? null
-        setMarkaAId(bul('Ford') ?? d.markalar[0]?.id ?? null)
-        setMarkaBId(bul('Toyota') ?? d.markalar[1]?.id ?? null)
+        setMarkaAId(bul(adaylar[0]) ?? d.markalar[0]?.id ?? null)
+        setMarkaBId(bul(adaylar[1]) ?? d.markalar[1]?.id ?? null)
       })
       .catch((e) => !iptal && setHata(e))
     return () => {
@@ -117,12 +127,12 @@ export default function FiyatAnalizi({ meta, tarihSecimi }) {
     grafik.setOption({
       tooltip: { trigger: 'axis' },
       legend: { top: 0, right: 0, textStyle: { color: '#c6c9de' } },
-      grid: { left: 8, right: 12, top: 36, bottom: 4, containLabel: true },
+      grid: { left: 8, right: 36, top: 36, bottom: 4, containLabel: true },
       xAxis: {
         type: 'category',
         boundaryGap: false,
-        data: satirlar.map((s) => tarih(s.tarih)),
-        axisLabel: { color: '#9aa0bd' },
+        data: satirlar.map((s) => kisaTarih(s.tarih)),
+        axisLabel: { color: '#9aa0bd', hideOverlap: true },
         axisLine: { lineStyle: { color: 'rgba(255,255,255,0.15)' } },
       },
       yAxis: {
@@ -218,6 +228,16 @@ export default function FiyatAnalizi({ meta, tarihSecimi }) {
 
   if (hata) return <HataKutusu hata={hata} />
 
+  // Seçili aralıkta fiyat kaydı olmayan marka(lar) açıkça belirtilir (boş seri çizilmez)
+  const veriYok = karsilastirma
+    ? [
+        [karsilastirma.markaA, karsilastirma.markaAKayitSayisi],
+        [karsilastirma.markaB, karsilastirma.markaBKayitSayisi],
+      ]
+        .filter(([, sayi]) => !sayi)
+        .map(([ad]) => ad)
+    : []
+
   const secenekler = markalar.map((m) => (
     <option key={m.id} value={m.id}>
       {m.ad}
@@ -255,6 +275,8 @@ export default function FiyatAnalizi({ meta, tarihSecimi }) {
           <BosDurum mesaj={yerelHata} />
         ) : yukleniyor && !karsilastirma ? (
           <Yukleniyor yukseklik={290} />
+        ) : veriYok.length ? (
+          <BosDurum mesaj={`${veriYok.join(' ve ')} için seçili aralıkta fiyat kaydı yok; karşılaştırma grafiği çizilemez. Başka marka seçin.`} />
         ) : !karsilastirma?.satirlar?.length ? (
           <BosDurum mesaj="Seçili aralıkta karşılaştırma verisi bulunamadı." />
         ) : (

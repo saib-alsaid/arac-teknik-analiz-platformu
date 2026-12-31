@@ -17,7 +17,7 @@
      - .fmt dosyaları bcp ile üretilmiş format dosyalarıdır (Data klasöründeki .fmt dosyaları).
      - Bu script kaynak tabloları önce boşaltır (TRUNCATE): tekrar çalıştırılabilir.
      - CSV'ler UTF-8 (CODEPAGE 65001) yazıldı: Citroën gibi karakterler bozulmaz.
-       Eski OEM kodlaması 127 araçta 'ë' harfini bozduğu için UTF-8'e geçildi (Phase 1'de doğrulandı).
+       Eski OEM kodlaması 127 araçta 'ë' harfini bozduğu için UTF-8'e geçildi (veriyle doğrulandı).
      - Data klasöründeki .fmt dosyalarında sütun kodlaması (collation) boş bırakıldı:
        bcp'nin ürettiği Arabic_CI_AI kodlaması CODEPAGE 65001'i ezdiği için kaldırıldı.
        Aksi halde UTF-8 baytları Arapça kod sayfasıyla çözülüp harfler bozulur.

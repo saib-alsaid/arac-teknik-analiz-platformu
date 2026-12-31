@@ -1,13 +1,14 @@
 # IndexVeView.sql ile TumKodlar.sql ayni indeks/view tanimlarini mi iceriyor?
-# Ve veritabanindaki gercek tanimlarla ayni mi? (Drift testi, Phase 3)
+# Ve test veritabanindaki gercek tanimlarla ayni mi? (Drift testi)
 #
 # Calistirma: python tests\TestIndexView.py
 # Basari: Tum kontroller PASS ve cikis kodu 0.
 import re
 import subprocess
 import sys
+from pathlib import Path
 
-KOK = r"C:\veritaban_proje"
+KOK = str(Path(__file__).resolve().parent.parent)
 dosyalar = {
     "TumKodlar": KOK + r"\TumKodlar.sql",
     "IndexVeView": KOK + r"\Scripts\IndexVeView.sql",
@@ -93,7 +94,7 @@ sorgu_idx = (
     "AND OBJECT_NAME(i.object_id) NOT LIKE 'backup%'"
 )
 out = subprocess.run(
-    ["sqlcmd", "-S", r".\SQLEXPRESS", "-E", "-d", "AracAnalizDB", "-Q", sorgu_idx, "-W", "-h", "-1", "-s", "|"],
+    ["sqlcmd", "-S", r".\SQLEXPRESS", "-E", "-d", "AracAnalizDB_Test", "-Q", sorgu_idx, "-W", "-h", "-1", "-s", "|"],
     capture_output=True, text=True, timeout=120,
 )
 db_idx = {}
@@ -112,7 +113,7 @@ sorgu_vw = (
     "JOIN sys.columns c ON c.object_id = v.object_id ORDER BY v.name, c.column_id"
 )
 out = subprocess.run(
-    ["sqlcmd", "-S", r".\SQLEXPRESS", "-E", "-d", "AracAnalizDB", "-Q", sorgu_vw, "-W", "-h", "-1", "-s", "|"],
+    ["sqlcmd", "-S", r".\SQLEXPRESS", "-E", "-d", "AracAnalizDB_Test", "-Q", sorgu_vw, "-W", "-h", "-1", "-s", "|"],
     capture_output=True, text=True, timeout=120,
 )
 db_vw = {}

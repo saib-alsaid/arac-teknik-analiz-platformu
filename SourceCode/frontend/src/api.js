@@ -87,6 +87,7 @@ export const api = {
   aracGuncelle: (ymmId, govde) => getir(`/api/yonetim/araclar/${ymmId}`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(govde) }),
   aracSil: (ymmId) => getir(`/api/yonetim/araclar/${ymmId}`, { method: 'DELETE' }),
   fiyatEkle: (govde) => getir('/api/yonetim/fiyatlar', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(govde) }),
+  fiyatGuncelle: (id, govde) => getir(`/api/yonetim/fiyatlar/${id}`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(govde) }),
   fiyatSil: (fiyatId) => getir(`/api/yonetim/fiyatlar/${fiyatId}`, { method: 'DELETE' }),
   sqlSorgulari: () => getir('/api/sql-sorgulari'),
   sqlCalistir: (id, parametreler) =>
