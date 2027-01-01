@@ -104,8 +104,8 @@ export const api = {
 // 'tum' -> null (filtre yok), '12ay'/'18ay' -> o kadar gerisi, 'son' -> yalnızca en son dönem.
 export function secimeGoreBaslangic(meta, secim) {
   if (!meta?.enSonFiyatTarihi) return null
-  if (secim === '12ay') return aylarOnceISO(meta.enSonFiyatTarih, 12)
-  if (secim === '18ay') return aylarOnceISO(meta.enSonFiyatTarih, 18)
+  if (secim === '12ay') return aylarOnceISO(meta.enSonFiyatTarihi, 12)
+  if (secim === '18ay') return aylarOnceISO(meta.enSonFiyatTarihi, 18)
   if (secim === 'son') return meta.enSonFiyatTarihi.slice(0, 10)
   return null
 }
@@ -113,7 +113,13 @@ export function secimeGoreBaslangic(meta, secim) {
 // Tarih aralığı seçenekleri BUGÜN'e göre değil, en son fiyat dönemine göre hesaplanır.
 // Ornek: enSon = 2026-09-01, "Son 12 Ay" -> 2025-09-01 ve sonrasi dönemler.
 export function aylarOnceISO(isoTarih, aySayisi) {
-  const d = new Date(isoTarih)
-  d.setMonth(d.getMonth() - aySayisi)
-  return d.toISOString().slice(0, 10)
+  // Yalniz YYYY-MM-DD on eki guvenle ayristirilir; gecersiz girdi null doner
+  // (new Date(...).toISOString() gecersiz tarihte RangeError firlatiyordu).
+  const m = typeof isoTarih === 'string' && isoTarih.match(/^(\d{4})-(\d{2})-(\d{2})/)
+  if (!m || +m[2] < 1 || +m[2] > 12 || +m[3] < 1 || +m[3] > 31) return null
+  const d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3]))
+  if (Number.isNaN(d.getTime())) return null
+  d.setUTCMonth(d.getUTCMonth() - aySayisi)
+  const pad = (n) => String(n).padStart(2, '0')
+  return `${d.getUTCFullYear()}-${pad(d.getUTCMonth() + 1)}-${pad(d.getUTCDate())}`
 }
