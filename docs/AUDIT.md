@@ -442,4 +442,7 @@ doğrulandı (ApiTest 49/49, TestYazma 65/65, TestIndexView 6/6; toplam 120 kont
     10.0.16 pinlendi (derleme 0 uyarı).
 
 Düzeltme öncesi bulgular (grup üyeleri, veri kaynağı linki/lisansı, görev dağılımı
-gibi bilgi eksikleri) bu ekle değişmez; onlar hâlâ `[DOLDURULACAK]` durumundadır.
+gibi bilgi eksikleri) bu ekle değişmez. Bu bilgiler ekibin hazırladığı nihai
+`Project_Report.pdf` / `ER_Diagram.pdf` dosyalarından alınarak `README.md` ve
+`Scripts/RaporUret.py` metinlerine işlenmiştir; iki PDF de yeniden üretilmeden
+nihai hâliyle commit'lenmiştir.

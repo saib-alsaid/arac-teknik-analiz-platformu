@@ -1,6 +1,6 @@
 # Project_Report.pdf uretimi (docx Bolum 12).
 # Calistirma: python Scripts\ErUret.py && python Scripts\RaporUret.py
-# Font: Arial (Turkce karakterler dogru cikar). Bilinmeyenler: [DOLDURULACAK]
+# Font: Arial (Turkce karakterler dogru cikar).
 import re
 import subprocess
 import sys
@@ -137,14 +137,14 @@ def insa_et(histogram_yok=False):
     hikaye.append(p("İlişkisel veritabanı tasarımı (3NF), SQL analizleri ve web tabanlı dashboard uygulaması", kapak_alt))
     hikaye.append(Spacer(1, 2.2 * cm))
     hikaye.append(tabla([
-        ["Grup üyeleri", "[DOLDURULACAK: 1. öğrenci adı]", "[DOLDURULACAK: 2. öğrenci adı]"],
-        ["Okul / bölüm", "[DOLDURULACAK]", "[DOLDURULACAK]"],
-        ["Ders sorumlusu", "[DOLDURULACAK]", "Veritabanı Yönetim Sistemleri"],
-        ["Veri kaynağı", "[DOLDURULACAK: kaynak bağlantısı]", "311.442 kayıt (CarDetails + tblMakes)"],
+        ["Grup üyeleri", "SAİB ALSAEİD (241041121)", "MOHAMED NABIH ALLUŞ (241046022)"],
+        ["Okul / bölüm", "İstanbul Gedik Üniversitesi", "Bilgisayar / Yazılım Mühendisliği"],
+        ["Ders sorumlusu", "BURCU BEKTAŞ GÜNEŞ", "Veritabanı Yönetim Sistemleri"],
+        ["Veri kaynağı", "programmingadvices.com/p/17-database-sql-practice", "Global eCom — Vehicle Databases (globalecom.net/vehicle-databases)"],
     ], [4.2 * cm, 6.5 * cm, 6.5 * cm]))
     hikaye.append(Spacer(1, 1.2 * cm))
-    hikaye.append(p("Fiyat verisi sentetik demo verisidir; ayrıntı Bölüm 4'tedir. Bu rapor, proje kodlarıyla birebir "
-                    "aynı bilgileri içerir; bilinmeyen alanlar bilerek [DOLDURULACAK] olarak bırakılmıştır.",
+    hikaye.append(p("Fiyat verisi sentetik demo verisidir; ayrıntı Bölüm 5'tedir. Bu rapor, proje kodlarıyla "
+                    "birebir aynı bilgileri içerir.",
                     ParagraphStyle("kapaknot", parent=kapak_alt, fontSize=10)))
     hikaye.append(PageBreak())
 
@@ -207,7 +207,10 @@ def insa_et(histogram_yok=False):
 
     # ---- 4. Veri kaynaklari ----
     hikaye.append(p("4. Veri Kaynakları, Toplama Yöntemi ve Sentetik Fiyat Verisi", h1))
-    hikaye.append(p("Kaynak: [DOLDURULACAK: kaynağın bağlantısı ve lisans bilgisi]. Ham veri iki tablodur: "
+    hikaye.append(p("Veri, ekip üyesinin takip ettiği çevrim içi SQL uygulama kursu aracılığıyla elde edilmiştir: "
+                    "programmingadvices.com/p/17-database-sql-practice. Özgün veri kaynağı: Global eCom — "
+                    "Vehicle Databases (globalecom.net/vehicle-databases). Bu ticari bir veri ürünüdür ve lisans "
+                    "şartları yeniden dağıtımını kısıtlar; veri yalnızca eğitim amacıyla kullanılmıştır. Ham veri iki tablodur: "
                     "<b>CarDetails</b> (311.442 araç satırı) ve <b>tblMakes</b> (411 marka). "
                     "Aktarım kodu TumKodlar.sql Bölüm 3'tedir; kaynak CSV'ler Data/ altındadır ve "
                     "Scripts/VeriYukle.sql ile (tek @Yol ayarıyla) geri yüklenebilir."))
@@ -365,9 +368,12 @@ def insa_et(histogram_yok=False):
 
     # ---- 9. Gorev dagilimi, sonuc, kaynakca ----
     hikaye.append(p("9. Görev Dağılımı, Sonuç ve Değerlendirme", h1))
-    hikaye.append(p("<b>Görev dağılımı:</b> [DOLDURULACAK: her öğrencinin üstlendiği işler tablo hâlinde yazılacaktır "
-                    "(ör. veritabanı/SQL tarafı, backend tarafı, frontend tarafı, test ve rapor). "
-                    "Her iki öğrencinin de GitHub katkısı commit geçmişinde görünmelidir.]"))
+    hikaye.append(p("<b>Görev dağılımı:</b> MOHAMED NABIH ALLUŞ — verinin temin edilmesi, tabloların ve "
+                    "TumKodlar.sql dosyasının hazırlanması. SAİB ALSAEİD — dashboard ön yüzü (frontend), API "
+                    "(backend) ve aralarındaki bağlantı. Ortak — ekip çalışması ile bütünleştirme ve projenin "
+                    "gözden geçirilmesi. <b>Yapay zekâ kullanımı:</b> Kod geliştirmede OpenCode, rapor "
+                    "hazırlığında Claude araçlarından destek alınmıştır; kodların anlaşılması ve açıklanması "
+                    "ekip üyelerinin sorumluluğundadır."))
     hikaye.append(p(f"<b>Sonuç:</b> Ham katalog verisi 3NF şemaya aktarılmış; {len(sorgular)} parametreli analiz sorgusu, "
                     "izlenebilir tek-kaynak SQL sayfası, CRUD ekranları ve 13 canlı iş kuralı denemesiyle "
                     "bütünlüklü bir uygulama ortaya çıkmıştır. Temiz kurulum testi, projenin boş bir "
@@ -378,7 +384,9 @@ def insa_et(histogram_yok=False):
                     "(3) .bak dosyası büyük olduğu için Database.bak.zip (31,5 MB) olarak paylaşılır."))
     hikaye.append(p("10. GitHub Bağlantısı ve Kaynakça", h1))
     hikaye.append(mad("GitHub deposu: https://github.com/saib-alsaid/arac-teknik-analiz-platformu. İki üyenin de commit geçmişi bulunmalıdır."))
-    hikaye.append(mad("Veri kaynağı: [DOLDURULACAK: CarDetails/tblMakes veri setinin bağlantısı ve lisansı]."))
+    hikaye.append(mad("Veri kaynağı: Global eCom — Vehicle Databases (globalecom.net/vehicle-databases); "
+                      "kurs kopyası: programmingadvices.com/p/17-database-sql-practice. Ticari lisans yeniden "
+                      "dağıtımı kısıtlar; veri yalnızca eğitim amacıyla kullanılmıştır."))
     hikaye.append(mad("Microsoft SQL Server ve T-SQL belgeleri (learn.microsoft.com)."))
     hikaye.append(mad("ASP.NET Core, React, Vite ve Apache ECharts resmî belgeleri."))
     hikaye.append(mad("Tasarım referansı: proje klasöründeki Starloom ekran kaydı (docs/design kareleri); "
@@ -388,7 +396,7 @@ def insa_et(histogram_yok=False):
         str(KOK / "Project_Report.pdf"), pagesize=A4,
         leftMargin=2 * cm, rightMargin=2 * cm, topMargin=1.8 * cm, bottomMargin=1.8 * cm,
         title="Araç Teknik Analiz ve Piyasa Platformu — Proje Raporu",
-        author="Araç Teknik Analiz ve Piyasa Platformu (grup üyeleri: [DOLDURULACAK])",
+        author="Araç Teknik Analiz ve Piyasa Platformu (grup üyeleri: SAİB ALSAEİD, MOHAMED NABIH ALLUŞ)",
     )
     doc.build(hikaye, onFirstPage=alt_bilgi, onLaterPages=alt_bilgi)
     print("Project_Report.pdf yazildi")

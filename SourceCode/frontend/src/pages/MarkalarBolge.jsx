@@ -90,7 +90,8 @@ export default function MarkalarBolge() {
         formatter: (p) =>
           `${isiVeri.kasalar[p.value[1]]} x ${isiVeri.cekisler[p.value[0]]}<br/><b>${sayi(p.value[2])}</b> araç`,
       },
-      grid: { left: 8, right: 16, top: 34, bottom: 8, containLabel: true },
+      // bottom genis: x ekseni etiketleri ile renk skalasi (visualMap) ust uste binmesin
+      grid: { left: 8, right: 16, top: 34, bottom: 64, containLabel: true },
       xAxis: {
         type: 'category',
         data: isiVeri.cekisler,

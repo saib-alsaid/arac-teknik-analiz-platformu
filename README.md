@@ -3,9 +3,11 @@
 Veritabanı Yönetim Sistemleri dersi dönem projesi: SQL Server üzerinde 3NF ilişkisel veritabanı,
 16 parametreli analiz sorgusu ve bu veritabanından beslenen React dashboard uygulaması.
 
-- **Grup üyeleri:** [DOLDURULACAK: 1. öğrenci adı ve numarası] • [DOLDURULACAK: 2. öğrenci adı ve numarası]
-- **Okul / bölüm / ders sorumlusu:** [DOLDURULACAK]
+- **Grup üyeleri:** SAİB ALSAEİD (241041121, Bilgisayar Mühendisliği) • MOHAMED NABIH ALLUŞ (241046022, Yazılım Mühendisliği)
+- **Okul / bölüm / ders sorumlusu:** İstanbul Gedik Üniversitesi — Bilgisayar ve Yazılım Mühendisliği • Burcu Bektaş Güneş (Veritabanı Yönetim Sistemleri)
 - **GitHub deposu:** https://github.com/saib-alsaid/arac-teknik-analiz-platformu
+- **Görev dağılımı:** MOHAMED NABIH ALLUŞ — verinin temini, tablolar ve `TumKodlar.sql`; SAİB ALSAEİD — dashboard ön yüzü (frontend), API (backend) ve aralarındaki bağlantı; ortak — bütünleştirme ve gözden geçirme.
+- **Yapay zekâ kullanımı:** Kod geliştirmede OpenCode, rapor hazırlığında Claude araçlarından destek alınmıştır. Kodların anlaşılması ve açıklanması ekip üyelerinin sorumluluğundadır.
 
 > **ÖNEMLİ — Fiyat verisi sentetiktir:** `FiyatGecmisi` tablosu (20.000 kayıt) **gerçek piyasa verisi değildir**.
 > Fiyatlar, araç kimliğinden (`YmmID`) türetilen formülle üretilmiş **sentetik demo verisidir**; yalnızca SQL
@@ -26,11 +28,15 @@ Veritabanı Yönetim Sistemleri dersi dönem projesi: SQL Server üzerinde 3NF i
 
 ## Veri Kaynakları
 
-- Ham kaynak: `CarDetails` (311.442 araç) ve `tblMakes` (411 marka) tabloları.
-  Bağlantı/lisans: **[DOLDURULACAK: veri kaynağının bağlantısı]**
+- Ham kaynak: `CarDetails` (311.442 araç) ve `tblMakes` (411 marka) tabloları. Veri, ekip üyesinin
+  takip ettiği çevrim içi SQL uygulama kursu aracılığıyla elde edilmiştir:
+  https://programmingadvices.com/p/17-database-sql-practice
+  Özgün veri kaynağı: Global eCom — Vehicle Databases (https://globalecom.net/vehicle-databases).
+  Bu ticari bir veri ürünüdür ve lisans şartları yeniden dağıtımını kısıtlar; veri bu projede yalnızca
+  eğitim amacıyla kullanılmıştır ve paylaşımı yetkili kişilerle sınırlandırılmalıdır.
 - Temizlenmiş hedef: `AracAnalizDB` (311.437 araç, 12 tablo). Temizleme kuralları:
   1900 öncesi 5 araç dışlanır, `NumDoors=0` NULL olur, `Region` çoklu değeri parçalanır,
-  motor imzası birleşik anahtarla tekilleştirilir. Ayrıntı: `docs/ACIKLAMA.md` ve rapor Bölüm 4-5.
+  motor imzası birleşik anahtarla tekilleştirilir. Ayrıntı: `docs/ACIKLAMA.md` ve rapor Bölüm 5.
 - Kaynak CSV'ler `Data/` altındadır (`CarDetails.csv`, `tblMakes.csv` + `.fmt` dosyaları).
 
 ## Kurulum
@@ -134,4 +140,4 @@ Senaryo tablosu (20 senaryo): `docs/TEST.md`.
 
 ## Canlı Uygulama Bağlantısı
 
-[DOLDURULACAK: varsa canlı adres; yoksa "yerel kurulum ile çalıştırılır" yazılabilir]
+Canlı adres yoktur; uygulama yerel kurulum ile çalıştırılır (bkz. Kurulum).
